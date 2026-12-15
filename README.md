@@ -7,7 +7,7 @@ no build step: GitHub Pages serves the `site/` folder exactly as it is.
 
 | Section | What it shows | Where it lives |
 |---|---|---|
-| Hero | Live chart of new HIV infections with my gradient-boosting forecast and its 50/80/95% intervals | `site/assets/main.js`, data in `site/assets/hero-data.js` |
+| SAFE | Live chart of new HIV infections with gradient-boosting forecast and its 50/80/95% intervals | `site/assets/main.js`, data in `site/assets/hero-data.js` |
 | Forecasting | The full epicast dashboard (malaria, HIV, Ebola disease) in a frame | `site/demos/disease-forecasting/index.html` |
 | Visualizations | "From forest to clusters": random forest and k-means on 64-D digits, in 3D | `site/demos/forest-to-clusters/index.html` |
 | Model lab | Six interactive model demos built for PRONOME, shown one at a time | `site/demos/model-lab/index.html` |

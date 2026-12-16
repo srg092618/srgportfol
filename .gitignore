@@ -9,3 +9,7 @@ Thumbs.db
 .vscode/
 .idea/
 node_modules/
+
+# health-archetypes raw downloads (rebuilt by fetch.py)
+data/
+.pytest_cache/

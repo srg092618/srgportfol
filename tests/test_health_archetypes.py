@@ -52,6 +52,7 @@ def test_output_shape():
     c = out["countries"][0]
     assert len(c["pc"]) == 3 and set(c["values"]) == {v[0] for v in INDICATORS.values()}
     assert abs(sum(out["pca_explained"]) - 1) < 1  # sanity: 3 shares, each in [0, 1]
+    assert set(out["names"]) == {"A", "B", "C", "D"}  # one entry per cluster, even if unnamed
 
 
 def test_latest_year_used():

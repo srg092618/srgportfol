@@ -37,6 +37,16 @@ MAX_MISSING = 0.3
 K_RANGE = range(3, 9)
 SEED = 42
 
+# Archetype names, filled in by hand after reading the cluster profiles (Phase 2).
+# Keyed by k because the letters mean different groups at different k: "B" at k=3
+# is not "B" at k=4. Letters are ordered by median life expectancy (A = lowest).
+# Leave a name as "" to show just the letter. Rerun cluster.py after editing.
+NAMES: dict[int, dict[str, str]] = {
+    3: {"A": "", "B": "", "C": ""},
+    4: {"A": "", "B": "", "C": "", "D": ""},
+    5: {"A": "", "B": "", "C": "", "D": "", "E": ""},
+}
+
 
 def latest_wide(raw: pd.DataFrame) -> pd.DataFrame:
     """Long rows -> one row per country, one column per indicator (most recent year)."""
@@ -107,6 +117,7 @@ def run(raw: pd.DataFrame, countries: pd.DataFrame, k: int | None = None) -> dic
         "ari_income": round(float(adjusted_rand_score(meta.income, labels)), 4),
         "pca_explained": [round(float(v), 4) for v in pca.explained_variance_ratio_],
         "pca_loadings": {c: [round(float(v), 4) for v in pca.components_[:, i]] for i, c in enumerate(data.columns)},
+        "names": {letters[c]: NAMES.get(k, {}).get(letters[c], "") for c in range(k)},
         "indicators": [{"key": v[0], "code": code, "label": v[1], "log": v[2]}
                        for code, v in INDICATORS.items() if v[0] in data.columns],
         "clusters": [{
@@ -141,7 +152,8 @@ def main() -> None:
     print(f"k={result['k']} (silhouette pick {result['k_by_silhouette']}), "
           f"{len(result['countries'])} countries, ARI region {result['ari_region']}, income {result['ari_income']}")
     for c in result["clusters"]:
-        print(f"  {c['id']}: {c['n']:3d} countries, median life expectancy {c['median']['life_exp']}")
+        name = result["names"][c["id"]] or "(unnamed)"
+        print(f"  {c['id']}: {c['n']:3d} countries, median life expectancy {c['median']['life_exp']}  {name}")
     print(f"wrote {SITE_JSON}")
 
 

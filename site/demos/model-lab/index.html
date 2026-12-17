@@ -447,12 +447,12 @@ footer a:hover{color:var(--ink)}
         </div>
         <div class="wpanel" aria-live="polite">
           <div class="eyebrow" id="w-count">Model 1 of 6</div>
-          <h2 id="w-name">Gradient descent</h2>
+          <h2 id="w-name">Clustering</h2>
           <div class="fx" id="w-fx"></div>
           <p class="muted" id="w-desc"></p>
           <p class="get"><span>Used for</span><b id="w-use"></b></p>
           <div class="wctl">
-            <a class="cta" id="w-open" href="#lab-optimization">Open the demo</a>
+            <a class="cta" id="w-open" href="#lab-clustering">Open the demo</a>
             <button class="btn" type="button" id="w-prev" aria-label="Previous model">←</button>
             <button class="btn" type="button" id="w-next" aria-label="Next model">→</button>
             <span class="dots" id="w-dots" aria-hidden="true"></span>
@@ -529,7 +529,7 @@ Double well:  f = (x² − 1)² + 2y² + 0.3x</div>
         <a class="use" href="#professional-services"><span class="tag">Services</span><h3>Churn prediction</h3><p>A classifier learns which account signals predict leaving by descending a log-loss surface.</p></a>
       </div>
     </div>
-    <nav class="labnav" aria-label="More models"><a class="cta alt" href="#lab-forecasting">← Forecasting</a><a class="cta alt" href="#lab-regression">Linear regression →</a></nav>
+    <nav class="labnav" aria-label="More models"><a class="cta alt" href="#lab-clustering">← Clustering</a><a class="cta alt" href="#lab-regression">Linear regression →</a></nav>
   </div>
 </section>
 
@@ -706,7 +706,7 @@ x̄ ± 1.96 · s / √n</div>
         <a class="use" href="#healthcare"><span class="tag">Healthcare</span><h3>Patient surveys</h3><p>Satisfaction scores are reported with a margin of error so small changes are not over-read.</p></a>
       </div>
     </div>
-    <nav class="labnav" aria-label="More models"><a class="cta alt" href="#lab-complexity">← Model selection</a><a class="cta alt" href="#lab-clustering">Clustering →</a></nav>
+    <nav class="labnav" aria-label="More models"><a class="cta alt" href="#lab-complexity">← Model selection</a><a class="cta alt" href="#lab-forecasting">Forecasting →</a></nav>
   </div>
 </section>
 
@@ -784,7 +784,7 @@ variance shown = (λ₁ + λ₂ + λ₃) / Σₘ λₘ</div>
         <a class="use" href="#finance"><span class="tag">Finance</span><h3>Unusual activity</h3><p>Transactions that sit far from every cluster are set aside for review.</p></a>
       </div>
     </div>
-    <nav class="labnav" aria-label="More models"><a class="cta alt" href="#lab-sampling">← Sampling &amp; inference</a><a class="cta alt" href="#lab-forecasting">Forecasting →</a></nav>
+    <nav class="labnav" aria-label="More models"><a class="cta alt" href="#lab-forecasting">← Forecasting</a><a class="cta alt" href="#lab-optimization">Gradient descent →</a></nav>
   </div>
 </section>
 
@@ -849,7 +849,7 @@ sₜ = γ(yₜ − ℓₜ₋₁ − bₜ₋₁) + (1 − γ)sₜ₋ₘ
         <a class="use" href="#finance"><span class="tag">Finance</span><h3>Cash-flow planning</h3><p>Seasonal inflows and outflows are projected with a range, so reserves cover the low case.</p></a>
       </div>
     </div>
-    <nav class="labnav" aria-label="More models"><a class="cta alt" href="#lab-clustering">← Clustering</a><a class="cta alt" href="#lab-optimization">Gradient descent →</a></nav>
+    <nav class="labnav" aria-label="More models"><a class="cta alt" href="#lab-sampling">← Sampling &amp; inference</a><a class="cta alt" href="#lab-clustering">Clustering →</a></nav>
   </div>
 </section>
 
@@ -916,11 +916,11 @@ sₜ = γ(yₜ − ℓₜ₋₁ − bₜ₋₁) + (1 − γ)sₜ₋ₘ
 const EMAIL="hello@pronome.ai";
 const LINKEDIN_URL="";            // paste the PRONOME company page address here
 const LAB={
+  clustering:{s:"Clustering",use:"Customer segments, patient cohorts and comparable properties.",n:"Clustering",fx:"J = Σ ‖xᵢ − μ_c(i)‖²",d:"Find customer segments in six-dimensional data with k-means and PCA."},
   optimization:{s:"Descent",use:"Training neural networks, recommendation engines and scoring models.",n:"Gradient descent",fx:"θ ← θ − η∇L(θ)",d:"How models learn: three optimizers race across a loss surface."},
   regression:{s:"Regression",use:"Property valuation, marketing spend and cost drivers.",n:"Linear regression",fx:"ŷ = w·x + b",d:"Fit a line to data and watch gradient descent reach the exact answer."},
   complexity:{s:"Selection",use:"Choosing models that hold up on data they have not seen.",n:"Model selection",fx:"error = bias² + variance + σ²",d:"See a model underfit, then overfit, and find the point between."},
   sampling:{s:"Sampling",use:"A/B tests, audit samples, quality control and surveys.",n:"Sampling & inference",fx:"SE = σ / √n",d:"Why averages are predictable, and what that means for tests and surveys."},
-  clustering:{s:"Clustering",use:"Customer segments, patient cohorts and comparable properties.",n:"Clustering",fx:"J = Σ ‖xᵢ − μ_c(i)‖²",d:"Find customer segments in six-dimensional data with k-means and PCA."},
   forecasting:{s:"Forecast",use:"Demand, staffing, shipment volume and cash-flow planning.",n:"Time-series forecasting",fx:"ŷₜ₊ₕ = ℓₜ + h·bₜ + sₜ₊ₕ₋ₘ",d:"Forecast seasonal sales with Holt-Winters smoothing and see how certain the forecast is."}
 };
 const PRODUCTS=[

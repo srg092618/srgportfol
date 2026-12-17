@@ -269,7 +269,7 @@ nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
 .win{background:var(--surface);border:2px solid var(--ink);border-radius:0;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
 .win .tb{position:relative;display:flex;justify-content:center;align-items:center;height:26px;border-bottom:2px solid var(--ink);
   background:var(--surface) repeating-linear-gradient(to bottom,transparent 0 5px,var(--ink) 5px 6px) 6px 4px / calc(100% - 12px) 17px no-repeat}
-.win .tb::before{content:"";position:absolute;left:14px;top:50%;width:13px;height:13px;transform:translateY(-50%);background:var(--surface);border:1.5px solid var(--ink);box-shadow:0 0 0 3px var(--surface)}
+.win .tb::before{content:"";position:absolute;left:10px;top:50%;width:13px;height:13px;transform:translateY(-50%);background:var(--surface);border:1.5px solid var(--ink);box-shadow:0 0 0 4px var(--surface)}
 .win .tb span{background:var(--surface);padding:0 var(--s3);font:700 13px/1 var(--body);letter-spacing:.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 80px)}
 .sec .win{margin-right:4px}
 .note{border-left:2px solid var(--ink)}

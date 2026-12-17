@@ -24,8 +24,11 @@ model against history it had not seen.
 
 ## How it's built
 
-* Plain HTML, CSS and JavaScript with no framework and no build step. Charts are drawn with
-  canvas and SVG; the 3D demo uses three.js.
+* Built with HTML, CSS and JavaScript. Charts are drawn with canvas and SVG, and the 3D view
+  is rendered with three.js.
+* The forecasting dashboard is produced by `epicast`, the Python forecasting package in
+  [disease-forecasting](https://github.com/srg092618/disease-forecasting) (pandas, NumPy,
+  SciPy, statsmodels, scikit-learn).
 * Each demo is a self-contained page, so it can be shared or embedded on its own.
 * Python scripts (pandas, scikit-learn) generate the chart data from the
   [disease-forecasting](https://github.com/srg092618/disease-forecasting) outputs and from

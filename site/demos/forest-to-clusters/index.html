@@ -85,25 +85,25 @@ const RGB=PAL.map(hex),OK=hex('#5f7a8f'),BAD=hex('#ff6b5e');
 const pct=v=>(v*100).toFixed(1)+'%';
 const STAGES=[
  {k:'Data',p:'pca',t:'64 dimensions, squeezed into 3',
-  b:`<p>Each point is one handwritten digit: an 8×8 image, so 64 pixel intensities per sample. Nobody can look at 64 axes, so principal component analysis (PCA) finds the three orthogonal directions of greatest variance and projects every sample onto them. Features were standardised first.</p>
-  <p>Colour is the true digit. Some classes already separate; others overlap because the first three principal components explain only ${pct(M.var[0]+M.var[1]+M.var[2])} of the variance (${pct(M.var[0])}, ${pct(M.var[1])}, ${pct(M.var[2])}).</p>`,
+  b:`<p>Every point is one sample, described by 64 numeric features and one of 10 class labels. Nobody can look at 64 axes, so principal component analysis (PCA) standardises the features, finds the three orthogonal directions of greatest variance and projects every sample onto them. This is the baseline: the linear structure the raw features hold before any model is trained.</p>
+  <p>Colour is the true class. Some classes already separate; others overlap because the first three principal components explain only ${pct(M.var[0]+M.var[1]+M.var[2])} of the variance (${pct(M.var[0])}, ${pct(M.var[1])}, ${pct(M.var[2])}). That overlap is what the random forest has to untangle next.</p>`,
   tiles:[[M.n.toLocaleString(),'samples'],[M.d,'dimensions'],[10,'classes'],[pct(M.var[0]+M.var[1]+M.var[2]),'variance explained by 3 PCs']]},
  {k:'Forest',p:'pca',t:'Growing the random forest',
-  b:`<p>A forest of ${200} decision trees is trained on ${M.ntr.toLocaleString()} samples. Each tree is fit on a bootstrap sample (drawn with replacement) and considers a random subset of √64 = 8 pixels at each split, chosen by Gini impurity. That decorrelates the trees; the forest predicts by averaging their class probabilities.</p>
-  <p>The six trees standing in the scene are real trees from the model, cut off at depth 4. Node colour is the majority digit at that node; node size grows with the number of training samples that reach it.</p>`,
+  b:`<p>A forest of ${200} decision trees is trained on ${M.ntr.toLocaleString()} samples. Each tree is fit on a bootstrap sample (drawn with replacement) and considers a random subset of √64 = 8 features at each split, chosen by Gini impurity. That decorrelates the trees; the forest predicts by averaging their class probabilities.</p>
+  <p>The six trees standing in the scene are real trees from the model, cut off at depth 4. Node colour is the majority class at that node; node size grows with the number of training samples that reach it. Which leaf each sample lands in is what the next stage builds on.</p>`,
   tiles:[[200,'trees'],[M.depth,'mean depth'],[Math.round(M.leaves),'mean leaves per tree'],[M.ntr.toLocaleString(),'training samples (70% stratified split)']],extra:'imp'},
  {k:'Forest space',p:'prox',t:'How the forest sees the data',
   b:`<p>Drop every sample down all 200 trees and record which leaves it lands in. The random-forest proximity of two samples is the fraction of trees in which they share a leaf.</p>
-  <p>This view embeds that proximity structure in 3D with t-SNE (leaf-indicator matrix, reduced to 50 components by truncated SVD, cosine distance). The overlapping PCA cloud separates into islands by digit. Colour is now the forest's prediction.</p>
+  <p>This view embeds that proximity structure in 3D with t-SNE (leaf-indicator matrix, reduced to 50 components by truncated SVD, cosine distance). The overlapping PCA cloud separates into islands by class. Colour is now the forest's prediction.</p>
   <p class="note">t-SNE is nonlinear and preserves local neighbourhoods only: the axes have no meaning here, and neither do island sizes or the gaps between islands. Training samples also separate cleanly because the trees were fit on them (training accuracy is 100%). The honest test is the next stage.</p>`,
   tiles:[[200,'trees averaged'],[Math.round(200*M.leaves).toLocaleString(),'leaves in total'],[pct(M.oob),'out-of-bag accuracy'],[M.nte,'held-out samples']]},
  {k:'Evaluation',p:'prox',t:'Scoring on unseen samples',
   b:`<p>Only the ${M.nte} held-out samples are lit. Small grey-blue points were classified correctly; large red points are the ${M.err} mistakes. Hover one to see what it was and what the forest called it.</p>
-  <p>Digits 5, 8 and 9 account for 11 of the 13 errors. Every misclassified sample was a low-confidence call: the winning class had under 45% mean probability.</p>`,
+  <p>Classes 5, 8 and 9 account for 11 of the 13 errors. Every misclassified sample was a low-confidence call: the winning class had under 45% mean probability.</p>`,
   tiles:[[pct(M.acc),'test accuracy'],[pct(M.f1),'macro-averaged F1'],[pct(M.oob),'out-of-bag accuracy'],[M.err+' / '+M.nte,'test errors']],extra:'cm'},
  {k:'Clustering',p:'pca',t:'What structure exists without labels?',
-  b:`<p>K-means (k = 10, Euclidean distance) runs on the unscaled 64 features and never sees a label. Each cluster is coloured by its majority digit, so you can compare directly with stage 1.</p>
-  <p>Digits 0, 4 and 6 come back almost pure. Digit 1 is split across three clusters, and cluster c2 merges 1s and 8s nearly half and half. Overall purity is 79.2%.</p><p class="note">Adjusted Rand index and normalised mutual information compare clusters with the true labels (1 = identical; ARI ≈ 0 is chance level). Silhouette needs no labels and runs from −1 to 1; 0.18 means clusters overlap heavily in 64-D.</p>`,
+  b:`<p>K-means (k = 10, Euclidean distance) runs on the unscaled 64 features and never sees a label. The result is drawn back in the PCA view from stage 1, with each cluster coloured by its majority class, so you can see how much of the structure the forest learned is there without any labels.</p>
+  <p>Classes 0, 4 and 6 come back almost pure. Class 1 is split across three clusters, and cluster c2 merges classes 1 and 8 nearly half and half. Overall purity is 79.2%.</p><p class="note">Adjusted Rand index and normalised mutual information compare clusters with the true labels (1 = identical; ARI ≈ 0 is chance level). Silhouette needs no labels and runs from −1 to 1; 0.18 means clusters overlap heavily in 64-D.</p>`,
   tiles:[[10,'clusters (k)'],[M.ari.toFixed(3),'adjusted Rand index (ARI)'],[M.nmi.toFixed(3),'normalised mutual information'],[M.sil.toFixed(3),'mean silhouette coefficient']],extra:'cont'}
 ];
 let stage=0,proj='pca',focus=-1,spin=true;
@@ -122,10 +122,10 @@ function extra(kind){
   if(kind==='imp'){const mx=Math.max(...D.imp);
     return `<div class="cap">Feature importance · mean decrease in impurity</div><div class="mx" style="grid-template-columns:repeat(8,1fr);max-width:220px">`+
       D.imp.map(v=>`<div style="background:rgba(127,209,185,${(.04+.96*v/mx).toFixed(2)})" title="${(v*100).toFixed(1)}%"></div>`).join('')+
-      `</div><p class="note" style="margin-top:8px">Each cell is one pixel of the 8×8 image. Brighter means splits on that pixel removed more Gini impurity, averaged over all trees (values sum to 1). Edge pixels carry almost nothing; three of them are constant in the data.</p>`}
+      `</div><p class="note" style="margin-top:8px">Each cell is one of the 64 input features, laid out on an 8×8 grid. Brighter means splits on that feature removed more Gini impurity, averaged over all trees (values sum to 1). Features on the edge of the grid carry almost nothing; three of them are constant in the data.</p>`}
   if(kind==='cm')return `<div class="cap">Confusion matrix · rows true, columns predicted</div>`+matrix(D.cm,i=>i,j=>j,true);
-  if(kind==='cont')return `<div class="cap">Contingency table · clusters (rows) vs true digit (columns)</div>`+matrix(D.cont,i=>'c'+i,j=>j,false)+
-    `<p class="note" style="margin-top:8px">A clean cluster has one bright cell in its row. Rows with several lit cells are clusters mixing digits.</p>`;
+  if(kind==='cont')return `<div class="cap">Contingency table · clusters (rows) vs true class (columns)</div>`+matrix(D.cont,i=>'c'+i,j=>j,false)+
+    `<p class="note" style="margin-top:8px">A clean cluster has one bright cell in its row. Rows with several lit cells are clusters mixing classes.</p>`;
   return '';
 }
 function renderPanel(){
@@ -133,14 +133,14 @@ function renderPanel(){
   $('panel').innerHTML=`<div class="kicker">Stage ${stage+1} of ${STAGES.length} · ${s.k}</div><h2>${s.t}</h2>${s.b}
    <div class="tiles">${s.tiles.map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>${extra(s.extra)}`;
   $('panel').scrollTop=0;
-  $('sub').textContent=`scikit-learn digits · ${M.n.toLocaleString()} samples × ${M.d} dims · ${proj==='pca'?'PCA projection':'forest-proximity embedding (t-SNE)'}`;
+  $('sub').textContent=`${M.n.toLocaleString()} samples × ${M.d} dims · ${proj==='pca'?'PCA projection':'forest-proximity embedding (t-SNE)'}`;
   [...$('steps').children].forEach((b,i)=>b.setAttribute('aria-current',i===stage?'step':'false'));
   [...$('proj').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===proj));
   renderLegend();
 }
 function renderLegend(){
   const L=$('legend');
-  if(stage===1){L.innerHTML=`<span class="chip">node colour = majority digit · size = samples</span>`;return}
+  if(stage===1){L.innerHTML=`<span class="chip">node colour = majority class · size = samples</span>`;return}
   if(stage===3){L.innerHTML=`<span class="chip"><i style="background:#5f7a8f"></i>correct</span><span class="chip"><i style="background:#ff6b5e;width:13px;height:13px"></i>misclassified</span><span class="chip" style="color:var(--mute)">training samples dimmed</span>`;return}
   const lab=stage===4?'cluster ≈ ':stage===2?'pred ':'';
   L.innerHTML=PAL.map((c,i)=>`<button class="chip ${focus>=0&&focus!==i?'off':''}" data-d="${i}" aria-pressed="${focus===i}"><i style="background:${c}"></i>${lab}${i}</button>`).join('');
@@ -225,7 +225,7 @@ function init(){
       const dx=(v.x*.5+.5)*W-mx,dy=(-v.y*.5+.5)*H-my,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}
     const T=$('tip');if(best<0){T.style.display='none';return}
     const i=best,ok=D.pred[i]===D.y[i];
-    T.innerHTML=`sample #${i} · ${D.test[i]?'test':'train'}<br>true digit <b>${D.y[i]}</b><br>predicted <b style="color:${ok?'var(--acc)':'var(--bad)'}">${D.pred[i]}</b> (mean probability ${Math.round(D.conf[i]*100)}%)<br>k-means cluster <b>c${D.clus[i]}</b>`;
+    T.innerHTML=`sample #${i} · ${D.test[i]?'test':'train'}<br>true class <b>${D.y[i]}</b><br>predicted <b style="color:${ok?'var(--acc)':'var(--bad)'}">${D.pred[i]}</b> (mean probability ${Math.round(D.conf[i]*100)}%)<br>k-means cluster <b>c${D.clus[i]}</b>`;
     T.style.display='block';T.style.left=Math.min(mx+14,W-250)+'px';T.style.top=Math.max(my-70,6)+'px';
   }
   function size(){const r=$('stage').getBoundingClientRect();W=r.width;H=r.height;R.setSize(W,H,false);cam.aspect=W/H;cam.fov=W<H?58:45;cam.updateProjectionMatrix();

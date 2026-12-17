@@ -70,7 +70,7 @@ nav.main a.go{background:var(--ink);color:var(--surface);margin-left:var(--s2);b
 @media (max-width:920px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero-copy{display:flex;flex-direction:column;gap:var(--s5);min-width:0}
 .wordmark{font-family:var(--display);font-weight:800;font-size:clamp(52px,8vw,108px);line-height:.86;letter-spacing:-0.05em;margin:0;max-width:none;font-variation-settings:"opsz" 96;color:var(--ink);overflow-wrap:break-word;min-width:0}
-.mark-curve{display:block;width:min(100%,520px);height:clamp(18px,2.4vw,28px);color:var(--ink);margin-top:calc(-1 * var(--s2))}
+.mark-curve{display:block;width:min(100%,520px);height:auto;color:var(--ink);margin-top:calc(-1 * var(--s1))}
 .wordmark span{display:block}
 
 /* the hero instrument: a real forecast fan */

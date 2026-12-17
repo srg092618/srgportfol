@@ -128,6 +128,26 @@
     </div>
     <iframe id="if-forest" src="demos/forest-to-clusters/index.html" title="From forest to clusters: random forest and k-means on handwritten digits in 3D" loading="lazy"></iframe>
   </div>
+
+  <div class="sec-head" style="margin-top:56px">
+    <h2>Health-system archetypes: 192 countries, 11 indicators</h2>
+    <p class="lede">The same k-means idea applied to global health. Each country is described by 11 WHO and World Bank indicators, from life expectancy and child deaths to health spending, doctors, nurses and how much of the bill donors pay. k-means finds three archetypes of health system with no labels given, and the 3D view shows how far apart they sit.</p>
+  </div>
+
+  <div class="grid c4">
+    <div class="tile"><span class="big">192</span><p>Countries clustered on their latest data from 2012 to 2023.</p></div>
+    <div class="tile"><span class="big">3</span><p>Archetypes, the number of groups with the best silhouette score (0.333).</p></div>
+    <div class="tile"><span class="big">0.42</span><p>Adjusted Rand index against World Bank income groups: related, but not the same thing.</p></div>
+    <div class="tile"><span class="big">86%</span><p>Share of the variation in all 11 indicators kept by the 3D projection.</p></div>
+  </div>
+
+  <div class="stage">
+    <div class="bar">
+      <p><strong>Interactive 3D.</strong> Drag to rotate, click a country to compare it with its archetype, or colour the points by income group or region.</p>
+      <div class="acts"><a class="btn" href="demos/health-archetypes/index.html" target="_blank" rel="noopener">Open full screen</a></div>
+    </div>
+    <iframe id="if-archetypes" src="demos/health-archetypes/index.html" title="Health-system archetypes: 192 countries clustered on 11 health indicators, shown in 3D" loading="lazy"></iframe>
+  </div>
 </section>
 
 <!-- ============ MODEL LAB ============ -->

@@ -9,9 +9,11 @@
     const el = e.target, final = el.textContent, m = final.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);
     if (!m) return;
     const num = parseFloat(m[2].replace(/,/g, "")), dec = (m[2].split(".")[1] || "").length, comma = m[2].includes(",");
-    const t0 = performance.now(), dur = 900;
+    const dur = 900;
+    let t0 = null;
     const step = now => {
-      const k = Math.min(1, (now - t0) / dur), v = num * (1 - Math.pow(1 - k, 3));
+      if (t0 === null) t0 = now;
+      const k = Math.max(0, Math.min(1, (now - t0) / dur)), v = num * (1 - Math.pow(1 - k, 3));
       let s = v.toFixed(dec);
       if (comma) s = Number(s).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
       el.textContent = k < 1 ? m[1] + s + m[3] : final;

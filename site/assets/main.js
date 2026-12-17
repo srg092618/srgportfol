@@ -2,8 +2,8 @@
 
 /* ---------- Contact: fill these in; empty values keep the button hidden ---------- */
 const CONTACT = {
-  email: "",      // e.g. "stevenricardogoncalves@gmail.com"
-  linkedin: ""    // e.g. "https://www.linkedin.com/in/steven-ricardo-gon%C3%A7alves-31048ba5/"
+  email: "",      // e.g. "name@example.com"
+  linkedin: ""    // e.g. "https://www.linkedin.com/in/your-profile/"
 };
 (function () {
   const e = document.getElementById("c-email"), l = document.getElementById("c-li");

@@ -117,16 +117,16 @@ const CONTACT = {
 /* ---------- Model lab: one embedded page, six instruments ---------- */
 (function () {
   const LAB = [
+    ["clustering", "Clustering", "J = Σ ‖xᵢ − μ_c(i)‖²", "k-means finds customer segments in six dimensions, shown through a 3-component PCA projection."],
     ["optimization", "Gradient descent", "θ ← θ − η∇L(θ)", "SGD, momentum and Adam race across three loss surfaces. Raise the learning rate to watch SGD diverge."],
     ["regression", "Linear regression", "ŷ = w·x + b", "Gradient descent converges on the exact least-squares line. Click the plot to add points."],
     ["complexity", "Model selection", "error = bias² + variance + σ²", "Raise the polynomial degree to see a model underfit, then overfit, against held-out error."],
     ["sampling", "Sampling and inference", "SE = σ / √n", "The central limit theorem: means of skewed samples settle onto a normal curve."],
-    ["clustering", "Clustering", "J = Σ ‖xᵢ − μ_c(i)‖²", "k-means finds customer segments in six dimensions, shown through a 3-component PCA projection."],
     ["forecasting", "Time-series forecasting", "ŷₜ₊ₕ = ℓₜ + h·bₜ + sₜ₊ₕ₋ₘ", "Holt-Winters smoothing forecasts seasonal sales, scored against 12 hidden months."]
   ];
   const seg = document.getElementById("lab-seg"), frame = document.getElementById("if-lab"), desc = document.getElementById("lab-desc");
   if (!seg || !frame) return;
-  let cur = "optimization", ro = null, loaded = false;
+  let cur = "clustering", ro = null, loaded = false;
   seg.innerHTML = LAB.map(m => `<button type="button" data-k="${m[0]}" aria-pressed="${m[0] === cur}">${m[1]}</button>`).join("");
   function show(k, nav) {
     cur = k; const m = LAB.find(x => x[0] === k);

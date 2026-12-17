@@ -17,7 +17,7 @@ const CONTACT = {
   if (!DATA || !cv) return;
   const order = ["ZAF", "MOZ", "NGA", "UGA", "KEN"];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const css = n => getComputedStyle(cv).getPropertyValue(n).trim();
   const fmt = v => v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e4 ? Math.round(v / 1e3) + "k" : v >= 1e3 ? (v / 1e3).toFixed(1) + "k" : String(Math.round(v));
   const full = v => Math.round(v).toLocaleString("en-US");
   let loc = "ZAF", reveal = 1, raf = 0, hover = null, W = 0, H = 0, dp = 1;

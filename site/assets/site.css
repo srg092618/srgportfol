@@ -1,4 +1,4 @@
-/* Hallmark v2.0.0 · audit and fix pass in the project's own system (no theme dealt: the PRONOME tokens, faces and layout stay) · genre editorial · signature: the brand's two-curve mark, drawn large under the name · stamped 2026-12-17 */
+/* Hallmark v2.0.0 · variation D3, Grid with Editorial and Riso details: warm paper stock, blue-black ink, one deep royal blue field the name overprints, one blue-violet mark, heavy ink rules over hairlines, a serif standfirst, the name printed a hair off register · genre editorial · stamped 2026-12-17 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, this keeps the page's existing layout on purpose; the landing page is rebuilt in the next phase */
 /* waive 24b: the forecast card, readout and model-lab tabs keep their tuned paddings until the landing page is rebuilt */
 /* waive 67: PRONOME is the practice's registered wordmark, set in capitals by its owner */
@@ -6,21 +6,21 @@
    a teal-to-orange loss ramp, Bricolage Grotesque / IBM Plex Sans / JetBrains Mono).
    Change colors here; every chart reads them from these tokens. */
 :root{
-  --bg:#EDF0F3; --surface:#F8FAFB; --ink:#101B26; --muted:#566475; --line:#CDD5DE; --accent:#2546E8;
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#0A0A0A; --muted:#545454; --line:#D9D9D9; --accent:#1E4FC2;
   --g1:#0B6E79; --g2:#2546E8; --g3:#B23AAE; --g4:#EE8A3C;
-  --band:#2546E8; --hist:#101B26; --stage-dark:#0b0f14;
+  --band:#1E4FC2; --hist:#0A0A0A; --stage-dark:#0b0f14;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px;
-  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0C131B; --surface:#121C27; --ink:#E4EAF1; --muted:#8D9BAB; --line:#233140; --accent:#7D93FF;
-  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#7D93FF; --hist:#E4EAF1; color-scheme:dark}}
+  --bg:#0A0A0A; --surface:#0A0A0A; --ink:#F2F2F2; --muted:#A3A3A3; --line:#2E2E2E; --accent:#7FA6FF;
+  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#7FA6FF; --hist:#F2F2F2; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0C131B; --surface:#121C27; --ink:#E4EAF1; --muted:#8D9BAB; --line:#233140; --accent:#7D93FF;
-  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#7D93FF; --hist:#E4EAF1; color-scheme:dark}
+  --bg:#0A0A0A; --surface:#0A0A0A; --ink:#F2F2F2; --muted:#A3A3A3; --line:#2E2E2E; --accent:#7FA6FF;
+  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#7FA6FF; --hist:#F2F2F2; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -155,3 +155,123 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media (max-width:480px){nav.main a[href="#visualizations"]{display:none}}
+
+/* variation D3: Grid (royal blue field, purple mark, overprint), Editorial (heavy rules, serif standfirst, figure row), Riso (off-register name) */
+:root{
+  --bg:oklch(97.5% .005 90); --surface:oklch(97.5% .005 90); --paper2:oklch(94.2% .006 90);
+  --ink:oklch(19% .022 266); --ink2:oklch(31% .02 266); --muted:oklch(47% .016 266); --line:oklch(87.5% .008 90); --rule2:oklch(64% .01 80);
+  --field:oklch(37% .19 265); --field-ink:oklch(97.5% .005 90); --field-band:oklch(84% .06 268); --mark:oklch(47% .16 286);
+  --accent:var(--field); --band:var(--field); --hist:var(--ink); --focus:oklch(46% .2 266);
+  --gc:clamp(16px,2vw,28px); --hero-pad:clamp(40px,6vw,80px);
+  --display:"Radio Canada Big","Helvetica Neue",Arial,sans-serif;
+  --body:"Radio Canada","Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --mono:"Radio Canada","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:oklch(17% .012 266); --surface:oklch(17% .012 266); --paper2:oklch(21% .014 266);
+  --ink:oklch(95% .005 90); --ink2:oklch(85% .006 90); --muted:oklch(72% .012 266); --line:oklch(31% .012 266); --rule2:oklch(48% .012 266);
+  --field:oklch(36% .18 265); --mark:oklch(67% .13 286); --hist:var(--ink); --band:var(--field-band); --focus:oklch(75% .12 266)}}
+:root[data-theme="dark"]{
+  --bg:oklch(17% .012 266); --surface:oklch(17% .012 266); --paper2:oklch(21% .014 266);
+  --ink:oklch(95% .005 90); --ink2:oklch(85% .006 90); --muted:oklch(72% .012 266); --line:oklch(31% .012 266); --rule2:oklch(48% .012 266);
+  --field:oklch(36% .18 265); --mark:oklch(67% .13 286); --hist:var(--ink); --band:var(--field-band); --focus:oklch(75% .12 266)}
+body{font-size:17px;line-height:1.55}
+::selection{background:var(--mark);color:var(--field-ink)}
+:focus-visible{outline-color:var(--focus)}
+h1,h2,h3{font-weight:700;letter-spacing:-0.035em}
+h2{font-size:clamp(30px,3.6vw,52px);line-height:1}
+h3{font-size:20px;letter-spacing:-0.015em}
+.lede{font-family:var(--serif);font-size:clamp(19px,1.6vw,22px);line-height:1.4;color:var(--ink2)}
+.lede strong{font-weight:600}
+
+/* header: Grid wordmark beside the purple square, Editorial heavy rule under the masthead */
+header.top{background:var(--bg);backdrop-filter:none;border-bottom:3px solid var(--ink)}
+.brand{font-weight:400;font-size:15px;line-height:.92;letter-spacing:-0.01em;gap:var(--s2)}
+.brand .sq{width:28px;height:28px;background:var(--mark);flex-shrink:0}
+.brand .nm{display:block;width:6.4em}
+.brand b{font-weight:700}
+@media (max-width:640px){.brand .nm{display:none}.brand .sq{display:block}}
+nav.main a{font-weight:500;color:var(--muted)}
+nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--mark)}
+nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
+
+/* buttons: square ink block, underlined secondary that turns purple */
+.cta{min-height:52px;padding:0 var(--s6);background:var(--ink);border:0;color:var(--bg);border-radius:0}
+.cta:hover{opacity:1;background:var(--ink2)}
+.cta.alt{background:none;color:var(--ink);padding-inline:var(--s2);text-decoration:underline 1px;text-underline-offset:.32em}
+.cta.alt:hover{color:var(--mark);background:none}
+.btn{border:1px solid var(--ink);background:none;min-height:40px;font-weight:500}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* hero: the overprint sheet */
+.hero{background:var(--bg);border:0}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gc);row-gap:var(--s10);align-items:start;padding-block:var(--hero-pad)}
+.field{grid-column:7 / -1;grid-row:1 / span 2;align-self:stretch;margin-block:calc(-1 * var(--hero-pad));background:var(--field);box-shadow:0 0 0 100vmax var(--field);clip-path:inset(0 -100vmax 0 0)}
+.wordmark{grid-column:1 / -1;grid-row:1;position:relative;isolation:isolate;font-family:var(--display);font-weight:700;font-size:clamp(64px,11.5vw,160px);line-height:.9;letter-spacing:-0.045em;color:var(--ink);margin:0;max-width:none;overflow-wrap:normal}
+.wordmark .wm{display:block;position:relative}
+.wordmark .over,.wordmark .ghost{position:absolute;inset:0}
+.wordmark .ghost{bottom:auto}
+.hero-copy,.hero .fan{position:relative;z-index:1}
+.wordmark .over{z-index:1;color:var(--field-ink);clip-path:inset(0 0 0 calc((100% + var(--gc)) / 2))}
+/* Riso: the name printed a hair off register in the purple drum, on the paper only */
+.wordmark .ghost{z-index:-1;color:var(--mark);transform:translate(2px,3px);animation:settle .9s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes settle{from{transform:translate(0,0)}to{transform:translate(2px,3px)}}
+.hero-copy{grid-column:1 / 7;grid-row:2;padding-right:var(--gc);gap:var(--s6)}
+.hero h1{font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-0.025em}
+.hero .acts{gap:var(--s4);align-items:center}
+
+/* the forecast set on the field, in field ink */
+.hero .fan{grid-column:7 / -1;grid-row:2;padding-left:var(--s8);background:none;border:0;
+  --ink:var(--field-ink);--surface:var(--field);--hist:var(--field-ink);--band:var(--field-band);
+  --line:color-mix(in oklab,var(--field-ink) 24%,transparent);--muted:color-mix(in oklab,var(--field-ink) 74%,transparent);--focus:var(--field-ink);
+  color:var(--field-ink)}
+.hero .fan-head{padding:0 0 var(--s3)}
+.hero .fan-head h3{font-size:20px}
+.hero .fan .seg{margin:0 0 var(--s3);background:none;border:0;padding:0;gap:var(--s1) var(--s4);justify-content:flex-start}
+.hero .seg button{flex:0 0 auto;padding:var(--s1) 0;color:var(--muted);font-size:14px;border-radius:0}
+.hero .seg button[aria-pressed="true"]{background:none;color:var(--field-ink);box-shadow:inset 0 -2px 0 var(--field-ink)}
+.hero .readout{border-top:1px solid var(--line)}
+.hero .readout > div{padding:var(--s3) var(--s4) var(--s3) 0}
+.hero .readout > div + div{padding-left:var(--s4)}
+.hero .readout .n{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.1vw,30px);letter-spacing:-0.03em}
+.hero .fan-foot{padding:var(--s3) 0 0}
+@media (max-width:920px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);row-gap:var(--s8)}
+  .wordmark,.hero-copy,.hero .fan{grid-column:1}
+  .wordmark .over{display:none}
+  .hero-copy{padding-right:0}
+  .field{grid-column:1;grid-row:3;margin-block:0 calc(-1 * var(--hero-pad));clip-path:inset(0 -100vmax)}
+  .hero .fan{grid-row:3;padding:var(--s8) 0}
+}
+
+/* sections: Editorial heavy ink rule, head flush under it */
+.sec{padding-block:0;margin-top:clamp(64px,8vw,112px);border-top:4px solid var(--ink);padding-top:var(--s5)}
+.sec + .sec,.sec.lead{border-top:4px solid var(--ink)}
+.sec-head{align-items:start}
+.sec-head:first-child h2::before{content:counter(sec,decimal-leading-zero);display:block;font-size:max(15px,.36em);font-weight:400;color:var(--muted);margin-bottom:var(--s3);letter-spacing:0}
+.sec-head .lede{font-size:clamp(18px,1.4vw,20px)}
+
+/* figure row: numbers in the display face over small labels, hairlines between */
+.grid{border:0;border-top:1px solid var(--rule2);background:none;gap:0;border-radius:0}
+.tile{background:none;padding:var(--s4) var(--s5) var(--s2) 0;border-right:0}
+.tile + .tile{border-left:1px solid var(--line);padding-left:var(--s5)}
+.tile .big{font-family:var(--display);font-weight:700;font-size:clamp(36px,3.8vw,58px);letter-spacing:-0.04em;line-height:1;color:var(--ink)}
+.tile p{font-size:14px}
+@media (max-width:900px){.tile + .tile{border-left:0}.tile{border-top:1px solid var(--line)}}
+
+/* demos: a paper well, no box */
+.card,.stage{border:1px solid var(--line);border-radius:0}
+.stage .bar{background:var(--paper2);border-bottom:1px solid var(--line)}
+.note{border-left:2px solid var(--ink)}
+.rows{border-top:1px solid var(--rule2)}
+.rows h3{font-size:18px}
+.chips li{border-radius:0;background:none;border-color:var(--rule2)}
+
+/* contact: the one ink band */
+.band{margin-top:clamp(64px,8vw,112px);background:var(--ink);color:var(--bg);border:0;border-radius:0;padding:clamp(28px,4vw,48px)}
+.band p{color:color-mix(in oklab,var(--bg) 78%,transparent)}
+.band .cta{background:var(--bg);color:var(--ink)}
+.band .cta.alt{background:none;color:var(--bg)}
+.band .cta.alt:hover{color:var(--bg);text-decoration-color:var(--mark)}
+footer{border-top:3px solid var(--ink)}

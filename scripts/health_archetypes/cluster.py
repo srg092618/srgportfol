@@ -42,7 +42,7 @@ SEED = 42
 # is not "B" at k=4. Letters are ordered by median life expectancy (A = lowest).
 # Leave a name as "" to show just the letter. Rerun cluster.py after editing.
 NAMES: dict[int, dict[str, str]] = {
-    3: {"A": "", "B": "", "C": ""},
+    3: {"A": "Low-resource, donor-supported", "B": "Middle-capacity, mixed financing", "C": "High-spending, established"},
     4: {"A": "", "B": "", "C": "", "D": ""},
     5: {"A": "", "B": "", "C": "", "D": "", "E": ""},
 }

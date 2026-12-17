@@ -6,9 +6,9 @@
    a teal-to-orange loss ramp, Bricolage Grotesque / IBM Plex Sans / JetBrains Mono).
    Change colors here; every chart reads them from these tokens. */
 :root{
-  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#0A0A0A; --muted:#545454; --line:#D9D9D9; --accent:#D8261C;
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#0A0A0A; --muted:#545454; --line:#D9D9D9; --accent:#1E4FC2;
   --g1:#0B6E79; --g2:#2546E8; --g3:#B23AAE; --g4:#EE8A3C;
-  --band:#D8261C; --hist:#0A0A0A; --stage-dark:#0b0f14;
+  --band:#1E4FC2; --hist:#0A0A0A; --stage-dark:#0b0f14;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px;
   --display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
@@ -16,11 +16,11 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0A0A0A; --surface:#0A0A0A; --ink:#F2F2F2; --muted:#A3A3A3; --line:#2E2E2E; --accent:#FF4A3D;
-  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#FF4A3D; --hist:#F2F2F2; color-scheme:dark}}
+  --bg:#0A0A0A; --surface:#0A0A0A; --ink:#F2F2F2; --muted:#A3A3A3; --line:#2E2E2E; --accent:#7FA6FF;
+  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#7FA6FF; --hist:#F2F2F2; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0A0A0A; --surface:#0A0A0A; --ink:#F2F2F2; --muted:#A3A3A3; --line:#2E2E2E; --accent:#FF4A3D;
-  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#FF4A3D; --hist:#F2F2F2; color-scheme:dark}
+  --bg:#0A0A0A; --surface:#0A0A0A; --ink:#F2F2F2; --muted:#A3A3A3; --line:#2E2E2E; --accent:#7FA6FF;
+  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#7FA6FF; --hist:#F2F2F2; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -156,27 +156,27 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media (max-width:480px){nav.main a[href="#visualizations"]{display:none}}
 
-/* variation D: Swiss grid */
-h1,h2,h3,.wordmark,.brand{font-stretch:125%}
-h1,h2{font-weight:800;letter-spacing:-0.035em}
-h1{font-size:clamp(24px,2.6vw,32px);line-height:1.1}
-h2{font-size:clamp(28px,3.4vw,46px);line-height:1}
-h3{font-weight:700}
-.brand{font-weight:800;letter-spacing:-0.03em}
-.wordmark{font-weight:900;letter-spacing:-0.05em;line-height:.86;font-size:clamp(40px,6.4vw,88px);overflow-wrap:normal}
-.hero{position:relative;background:var(--bg);border-bottom:4px solid var(--ink)}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:var(--s5) var(--s5);-webkit-mask-image:radial-gradient(ellipse 60% 80% at 80% 45%,var(--ink),transparent 75%);mask-image:radial-gradient(ellipse 60% 80% at 80% 45%,var(--ink),transparent 75%);pointer-events:none}
+/* variation D2: Swiss grid, blue and refined */
+h1,h2,h3,.wordmark,.brand{font-stretch:112%}
+h1,h2{font-weight:650;letter-spacing:-0.025em}
+h1{font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+h2{font-size:clamp(26px,3vw,40px);line-height:1.05}
+h3{font-weight:600}
+.brand{font-weight:650;letter-spacing:-0.02em}
+.wordmark{font-weight:750;letter-spacing:-0.04em;line-height:.9;font-size:clamp(40px,6.4vw,88px);overflow-wrap:normal}
+.hero{position:relative;background:var(--bg);border-bottom:1px solid var(--ink)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1.1px);background-size:var(--s5) var(--s5);-webkit-mask-image:radial-gradient(ellipse 55% 75% at 80% 45%,var(--ink),transparent 70%);mask-image:radial-gradient(ellipse 55% 75% at 80% 45%,var(--ink),transparent 70%);opacity:.7;pointer-events:none}
 .hero .wrap{position:relative}
 main{counter-reset:sec}
 .sec{counter-increment:sec}
-.sec + .sec{border-top:4px solid var(--ink)}
-.sec-head:first-child h2::before{content:counter(sec,decimal-leading-zero);display:block;font-size:.5em;color:var(--accent);margin-bottom:var(--s2);letter-spacing:-0.02em}
+.sec + .sec{border-top:1px solid var(--ink)}
+.sec-head:first-child h2::before{content:counter(sec,decimal-leading-zero);display:block;font-size:.42em;font-weight:500;color:var(--accent);margin-bottom:var(--s3);letter-spacing:0}
 .skip,nav.main a,nav.main a.go,.cta,.btn,.seg,.seg button,.card,.grid,.stage,.chips li,.band{border-radius:0}
-.card,.stage{border:2px solid var(--ink)}
-.grid{border:0;border-top:2px solid var(--ink);background:transparent;gap:0}
+.card,.stage{border:1px solid var(--line)}
+.grid{border:0;border-top:1px solid var(--ink);background:transparent;gap:0}
 .tile{border-right:1px solid var(--line)}
 .tile:last-child{border-right:0}
-.tile .big{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(34px,3.4vw,48px);letter-spacing:-0.04em}
+.tile .big{font-family:var(--display);font-stretch:112%;font-weight:600;font-size:clamp(32px,3vw,44px);letter-spacing:-0.03em;color:var(--ink)}
 .cta{background:var(--accent);border-color:var(--accent)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);box-shadow:none}
-nav.main a.on{box-shadow:inset 0 -3px 0 var(--accent)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface);box-shadow:none}
+nav.main a.on{box-shadow:inset 0 -2px 0 var(--accent)}

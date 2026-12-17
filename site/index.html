@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steven Goncalves</title>
-<meta name="description" content="Steven Goncalves, data scientist specializing in machine learning: disease forecasting, random forests, clustering and interactive model demos.">
-<meta property="og:title" content="Steven Goncalves | Data scientist, machine learning">
+<title>Steven Gonçalves</title>
+<meta name="description" content="Steven Gonçalves, data scientist specializing in machine learning: disease forecasting, random forests, clustering and interactive model demos.">
+<meta property="og:title" content="Steven Gonçalves | Data scientist, machine learning">
 <meta property="og:description" content="Forecasting and machine learning models that say how sure they are. Live demos included.">
-<meta name="theme-color" content="#101B26">
+<meta name="theme-color" content="#F8F7F4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -19,9 +19,8 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Steven Goncalves, home">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 16C6 15 8 5 11 5s5 6 9 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 16C6 16 9 10 12 10s5 2 8 2" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><circle cx="20" cy="11.5" r="1.8" fill="var(--accent)"/></svg>
-      <span>Steven Goncalves</span>
+    <a class="brand" href="#top" aria-label="Steven Gonçalves, home">
+      <span class="sq" aria-hidden="true"></span><span class="nm"><b>Steven</b> Gonçalves</span>
     </a>
     <nav class="main" aria-label="Main">
       <a href="#forecasting">Forecasting</a>
@@ -36,9 +35,9 @@
 <main id="main">
 <section class="hero" id="top">
   <div class="wrap">
+    <div class="field" aria-hidden="true"></div>
+    <p class="wordmark"><span class="wm ghost" aria-hidden="true">Steven</span><span class="wm">Steven<br>Gonçalves</span><span class="wm over" aria-hidden="true">Steven<br>Gonçalves</span></p>
     <div class="hero-copy">
-      <div class="eyebrow">Data scientist · Machine learning · New Jersey</div>
-      <p class="wordmark"><span>Steven</span><span>Goncalves</span></p>
       <h1>Forecasts and models that say how sure they are.</h1>
       <p class="lede">I'm a data scientist specializing in machine learning. I build forecasting pipelines, classifiers and segmentation models, <strong>test them on data they have never seen</strong>, and explain the results in plain language for the people who act on them.</p>
       <div class="acts">
@@ -54,9 +53,9 @@
       <div class="seg" id="fan-seg" role="group" aria-label="Country"></div>
       <canvas id="fan" aria-label="Line chart of new HIV infections with a five-year forecast and its uncertainty bands"></canvas>
       <div class="readout" aria-live="polite">
-        <div><div class="k" id="ro-k1">2024 estimate</div><div class="n" id="ro-v1">–</div></div>
-        <div><div class="k" id="ro-k2">2029 median</div><div class="n" id="ro-v2">–</div></div>
-        <div><div class="k" id="ro-k3">95% interval</div><div class="n" id="ro-v3">–</div></div>
+        <div><div class="k" id="ro-k1">2024 estimate</div><div class="n" id="ro-v1">&nbsp;</div></div>
+        <div><div class="k" id="ro-k2">2029 median</div><div class="n" id="ro-v2">&nbsp;</div></div>
+        <div><div class="k" id="ro-k3">95% interval</div><div class="n" id="ro-v3">&nbsp;</div></div>
       </div>
       <figcaption class="fan-foot">Bands show the 50%, 80% and 95% forecast intervals. Hover or tap the chart to read any year. From the epicast run of 17 November 2026.</figcaption>
     </figure>
@@ -66,11 +65,10 @@
 <div class="wrap">
 
 <!-- ============ FEATURED PROJECT ============ -->
-<section class="sec" id="forecasting">
+<section class="sec lead" id="forecasting">
   <div class="sec-head">
-    <div class="eyebrow">Featured project · epicast</div>
     <h2>Disease forecasting for malaria, HIV and Ebola disease in Africa</h2>
-    <p class="lede">An end-to-end forecasting pipeline: it downloads public WHO, UNAIDS and outbreak data, cleans it into one table, forecasts with eight model families, scores every model on years and weeks it had not seen, recalibrates the uncertainty intervals and builds the interactive dashboard below.</p>
+    <p class="lede"><strong>epicast</strong> is my end-to-end forecasting pipeline: it downloads public WHO, UNAIDS and outbreak data, cleans it into one table, forecasts with eight model families, scores every model on years and weeks it had not seen, recalibrates the uncertainty intervals and builds the interactive dashboard below.</p>
   </div>
 
   <div class="grid c4">
@@ -111,7 +109,6 @@
 <!-- ============ VISUALIZATIONS ============ -->
 <section class="sec" id="visualizations">
   <div class="sec-head">
-    <div class="eyebrow">Visualization · Random forests and clustering</div>
     <h2>From forest to clusters: 64-dimensional data in 3D</h2>
     <p class="lede">Five stages, each built on the one before, take 1,797 samples with 64 features down to three dimensions. PCA gives a first look at the raw features. A random forest of 200 trees learns the classes from them. The leaves those trees share become the forest's own proximity space, where the classes pull apart. Held-out samples test whether that holds up. Finally, k-means clusters the data with no labels at all, and the result is mapped back onto the PCA view.</p>
   </div>
@@ -132,7 +129,6 @@
   </div>
 
   <div class="sec-head" style="margin-top:56px">
-    <div class="eyebrow">Visualization · Clustering on real data</div>
     <h2>Health-system archetypes: 192 countries, 11 indicators</h2>
     <p class="lede">The same k-means idea applied to global health. Each country is described by 11 WHO and World Bank indicators, from life expectancy and child deaths to health spending, doctors, nurses and how much of the bill donors pay. k-means finds three archetypes of health system with no labels given, and the 3D view shows how far apart they sit.</p>
   </div>
@@ -156,7 +152,6 @@
 <!-- ============ MODEL LAB ============ -->
 <section class="sec" id="lab">
   <div class="sec-head">
-    <div class="eyebrow">Model lab · Built for PRONOME</div>
     <h2>The math behind the work, running live</h2>
     <p class="lede">Six interactive instruments I made for <a href="https://pronome.ai" target="_blank" rel="noopener">PRONOME</a>, my data science practice. Each one shows a method working on example data, explains it and writes out the equations.</p>
   </div>
@@ -173,12 +168,11 @@
 <!-- ============ ABOUT ============ -->
 <section class="sec" id="about">
   <div class="sec-head">
-    <div class="eyebrow">About</div>
     <h2>A decade of data science, built on verified data</h2>
   </div>
   <div class="two">
     <div class="bio">
-      <p>I'm <strong>Steven Goncalves</strong>, a data scientist in New Jersey who specializes in machine learning. I've been studying and practicing data science, on and off, for about ten years. Along the way I've built recommendation systems, customer segmentation and predictive models, and helped tune a neural network that reads X-rays.</p>
+      <p>I'm <strong>Steven Gonçalves</strong>, a data scientist in New Jersey who specializes in machine learning. I've been studying and practicing data science, on and off, for about ten years. Along the way I've built recommendation systems, customer segmentation and predictive models, and helped tune a neural network that reads X-rays.</p>
       <p>The work I care most about is the kind where a number changes a decision: which patients a radiologist sees first, how much stock a business orders, where an outbreak is likely to grow. That's why every model I ship comes with a baseline it has to beat, a test on data it has never seen and an honest range around its answer.</p>
       <p>Before data science I worked as a multimedia journalist covering politics and international affairs. It taught me to verify before publishing and to write for readers who aren't specialists, and I still work that way: plain-language results, with the math available to anyone who wants it.</p>
       <p>I founded <strong>PRONOME</strong>, a data science and software practice for small and mid-sized businesses, and I'm looking for a data scientist or machine learning engineering role on a team that ships models people rely on.</p>
@@ -222,12 +216,13 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Steven Goncalves</span>
+    <span>© 2026 Steven Gonçalves</span>
     <span>Every demo on this page runs in your browser. Source on <a href="https://github.com/srg092618">GitHub</a>.</span>
   </div>
 </footer>
 
 <script src="assets/hero-data.js"></script>
 <script src="assets/main.js"></script>
+<script src="assets/ticker.js"></script>
 </body>
 </html>

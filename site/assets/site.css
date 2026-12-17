@@ -1,4 +1,4 @@
-/* Hallmark v2.0.0 · variation D3, Grid with Editorial and Riso details: warm paper stock, blue-black ink, one deep royal blue field the name overprints, one purple mark, heavy ink rules over hairlines, a serif standfirst, the name printed a hair off register · genre editorial · stamped 2026-12-17 */
+/* Hallmark v2.0.0 · variation D3, Grid with Editorial and Riso details: warm paper stock, blue-black ink, one deep royal blue field the name overprints, one blue-violet mark, heavy ink rules over hairlines, a serif standfirst, the name printed a hair off register · genre editorial · stamped 2026-12-17 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, this keeps the page's existing layout on purpose; the landing page is rebuilt in the next phase */
 /* waive 24b: the forecast card, readout and model-lab tabs keep their tuned paddings until the landing page is rebuilt */
 /* waive 67: PRONOME is the practice's registered wordmark, set in capitals by its owner */
@@ -160,7 +160,7 @@ footer a:hover{color:var(--ink)}
 :root{
   --bg:oklch(97.5% .005 90); --surface:oklch(97.5% .005 90); --paper2:oklch(94.2% .006 90);
   --ink:oklch(19% .022 266); --ink2:oklch(31% .02 266); --muted:oklch(47% .016 266); --line:oklch(87.5% .008 90); --rule2:oklch(64% .01 80);
-  --field:oklch(37% .19 265); --field-ink:oklch(97.5% .005 90); --field-band:oklch(84% .06 268); --mark:oklch(50% .2 305);
+  --field:oklch(37% .19 265); --field-ink:oklch(97.5% .005 90); --field-band:oklch(84% .06 268); --mark:oklch(47% .16 286);
   --accent:var(--field); --band:var(--field); --hist:var(--ink); --focus:oklch(46% .2 266);
   --gc:clamp(16px,2vw,28px); --hero-pad:clamp(40px,6vw,80px);
   --display:"Radio Canada Big","Helvetica Neue",Arial,sans-serif;
@@ -171,11 +171,11 @@ footer a:hover{color:var(--ink)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:oklch(17% .012 266); --surface:oklch(17% .012 266); --paper2:oklch(21% .014 266);
   --ink:oklch(95% .005 90); --ink2:oklch(85% .006 90); --muted:oklch(72% .012 266); --line:oklch(31% .012 266); --rule2:oklch(48% .012 266);
-  --field:oklch(36% .18 265); --mark:oklch(68% .16 305); --hist:var(--ink); --band:var(--field-band); --focus:oklch(75% .12 266)}}
+  --field:oklch(36% .18 265); --mark:oklch(67% .13 286); --hist:var(--ink); --band:var(--field-band); --focus:oklch(75% .12 266)}}
 :root[data-theme="dark"]{
   --bg:oklch(17% .012 266); --surface:oklch(17% .012 266); --paper2:oklch(21% .014 266);
   --ink:oklch(95% .005 90); --ink2:oklch(85% .006 90); --muted:oklch(72% .012 266); --line:oklch(31% .012 266); --rule2:oklch(48% .012 266);
-  --field:oklch(36% .18 265); --mark:oklch(68% .16 305); --hist:var(--ink); --band:var(--field-band); --focus:oklch(75% .12 266)}
+  --field:oklch(36% .18 265); --mark:oklch(67% .13 286); --hist:var(--ink); --band:var(--field-band); --focus:oklch(75% .12 266)}
 body{font-size:17px;line-height:1.55}
 ::selection{background:var(--mark);color:var(--field-ink)}
 :focus-visible{outline-color:var(--focus)}

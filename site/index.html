@@ -111,14 +111,14 @@
 <section class="sec" id="visualizations">
   <div class="sec-head">
     <h2>From forest to clusters: 64-dimensional data in 3D</h2>
-    <p class="lede">A random forest of 200 trees learns to read 1,797 handwritten digits, each a 64-pixel vector. The 3D scene walks through five stages: a PCA projection, the trees themselves, the forest's own proximity space, scoring on held-out digits, and k-means clustering with no labels at all.</p>
+    <p class="lede">Five stages, each built on the one before, take 1,797 samples with 64 features down to three dimensions. PCA gives a first look at the raw features. A random forest of 200 trees learns the classes from them. The leaves those trees share become the forest's own proximity space, where the classes pull apart. Held-out samples test whether that holds up. Finally, k-means clusters the data with no labels at all, and the result is mapped back onto the PCA view.</p>
   </div>
 
   <div class="grid c4">
-    <div class="tile"><span class="big">97.6%</span><p>Accuracy on 540 held-out digits the forest never trained on.</p></div>
+    <div class="tile"><span class="big">97.6%</span><p>Accuracy on 540 held-out samples the forest never trained on.</p></div>
     <div class="tile"><span class="big">97.0%</span><p>Out-of-bag accuracy, an internal check that agrees with the held-out score.</p></div>
-    <div class="tile"><span class="big">13</span><p>Errors out of 540. Every one was a low-confidence call, mostly 5s, 8s and 9s.</p></div>
-    <div class="tile"><span class="big">0.665</span><p>Adjusted Rand index for k-means against the true digits (1 is a perfect match).</p></div>
+    <div class="tile"><span class="big">13</span><p>Errors out of 540. Every one was a low-confidence call, mostly in three of the ten classes.</p></div>
+    <div class="tile"><span class="big">0.665</span><p>Adjusted Rand index for k-means against the true classes (1 is a perfect match).</p></div>
   </div>
 
   <div class="stage">
@@ -126,7 +126,7 @@
       <p><strong>Interactive 3D.</strong> Drag to rotate, hover a point for details and use the stage bar along the bottom to move through the pipeline.</p>
       <div class="acts"><a class="btn" href="demos/forest-to-clusters/index.html" target="_blank" rel="noopener">Open full screen</a></div>
     </div>
-    <iframe id="if-forest" src="demos/forest-to-clusters/index.html" title="From forest to clusters: random forest and k-means on handwritten digits in 3D" loading="lazy"></iframe>
+    <iframe id="if-forest" src="demos/forest-to-clusters/index.html" title="From forest to clusters: random forest and k-means in 3D" loading="lazy"></iframe>
   </div>
 
   <div class="sec-head" style="margin-top:56px">

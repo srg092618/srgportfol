@@ -211,10 +211,12 @@ nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
 .wordmark{grid-column:1 / -1;grid-row:1;position:relative;isolation:isolate;font-family:var(--display);font-weight:700;font-size:clamp(64px,11.5vw,160px);line-height:.9;letter-spacing:-0.045em;color:var(--ink);margin:0;max-width:none;overflow-wrap:normal}
 .wordmark .wm{display:block;position:relative}
 .wordmark .over,.wordmark .ghost{position:absolute;inset:0}
+.wordmark .ghost{bottom:auto}
+.hero-copy,.hero .fan{position:relative;z-index:1}
 .wordmark .over{z-index:1;color:var(--field-ink);clip-path:inset(0 0 0 calc((100% + var(--gc)) / 2))}
 /* Riso: the name printed a hair off register in the red drum, on the paper only */
-.wordmark .ghost{z-index:-1;color:var(--mark);transform:translate(3px,3px);clip-path:inset(0 calc(100% - (100% + var(--gc)) / 2) 0 0);animation:settle .9s cubic-bezier(.2,.7,.2,1) .2s both}
-@keyframes settle{from{transform:translate(0,0)}to{transform:translate(3px,3px)}}
+.wordmark .ghost{z-index:-1;color:var(--mark);transform:translate(2px,3px);animation:settle .9s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes settle{from{transform:translate(0,0)}to{transform:translate(2px,3px)}}
 .hero-copy{grid-column:1 / 7;grid-row:2;padding-right:var(--gc);gap:var(--s6)}
 .hero h1{font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-0.025em}
 .hero .acts{gap:var(--s4);align-items:center}
@@ -238,7 +240,6 @@ nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
   .hero .wrap{grid-template-columns:minmax(0,1fr);row-gap:var(--s8)}
   .wordmark,.hero-copy,.hero .fan{grid-column:1}
   .wordmark .over{display:none}
-  .wordmark .ghost{clip-path:none}
   .hero-copy{padding-right:0}
   .field{grid-column:1;grid-row:3;margin-block:0 calc(-1 * var(--hero-pad));clip-path:inset(0 -100vmax)}
   .hero .fan{grid-row:3;padding:var(--s8) 0}

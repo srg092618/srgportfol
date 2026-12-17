@@ -207,13 +207,13 @@ nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
 /* hero: the overprint sheet */
 .hero{background:var(--bg);border:0}
 .hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gc);row-gap:var(--s10);align-items:start;padding-block:var(--hero-pad)}
-.field{grid-column:7 / -1;grid-row:1 / span 2;margin-block:calc(-1 * var(--hero-pad));background:var(--field);box-shadow:0 0 0 100vmax var(--field);clip-path:inset(0 -100vmax 0 0)}
-.wordmark{grid-column:1 / -1;grid-row:1;position:relative;font-family:var(--display);font-weight:700;font-size:clamp(64px,11.5vw,160px);line-height:.9;letter-spacing:-0.045em;color:var(--ink);margin:0;max-width:none;overflow-wrap:normal}
-.wordmark .wm{display:block}
+.field{grid-column:7 / -1;grid-row:1 / span 2;align-self:stretch;margin-block:calc(-1 * var(--hero-pad));background:var(--field);box-shadow:0 0 0 100vmax var(--field);clip-path:inset(0 -100vmax 0 0)}
+.wordmark{grid-column:1 / -1;grid-row:1;position:relative;isolation:isolate;font-family:var(--display);font-weight:700;font-size:clamp(64px,11.5vw,160px);line-height:.9;letter-spacing:-0.045em;color:var(--ink);margin:0;max-width:none;overflow-wrap:normal}
+.wordmark .wm{display:block;position:relative}
 .wordmark .over,.wordmark .ghost{position:absolute;inset:0}
-.wordmark .over{color:var(--field-ink);clip-path:inset(0 0 0 calc((100% + var(--gc)) / 2))}
+.wordmark .over{z-index:1;color:var(--field-ink);clip-path:inset(0 0 0 calc((100% + var(--gc)) / 2))}
 /* Riso: the name printed a hair off register in the red drum, on the paper only */
-.wordmark .ghost{color:var(--mark);transform:translate(3px,3px);clip-path:inset(0 calc(100% - (100% + var(--gc)) / 2) 0 0);animation:settle .9s cubic-bezier(.2,.7,.2,1) .2s both}
+.wordmark .ghost{z-index:-1;color:var(--mark);transform:translate(3px,3px);clip-path:inset(0 calc(100% - (100% + var(--gc)) / 2) 0 0);animation:settle .9s cubic-bezier(.2,.7,.2,1) .2s both}
 @keyframes settle{from{transform:translate(0,0)}to{transform:translate(3px,3px)}}
 .hero-copy{grid-column:1 / 7;grid-row:2;padding-right:var(--gc);gap:var(--s6)}
 .hero h1{font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-0.025em}

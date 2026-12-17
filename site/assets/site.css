@@ -1,4 +1,4 @@
-/* Hallmark v2.0.0 · audit and fix pass in the project's own system (no theme dealt: the PRONOME tokens, faces and layout stay) · genre editorial · signature: the brand's two-curve mark, drawn large under the name · stamped 2026-12-17 */
+/* Hallmark v2.0.0 · variation C, night instrument: dark ground, mono display, one amber signal color, drifting forecast lines in the hero (after 21st.dev Background Paths) · genre editorial · stamped 2026-12-17 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, this keeps the page's existing layout on purpose; the landing page is rebuilt in the next phase */
 /* waive 24b: the forecast card, readout and model-lab tabs keep their tuned paddings until the landing page is rebuilt */
 /* waive 67: PRONOME is the practice's registered wordmark, set in capitals by its owner */
@@ -10,17 +10,17 @@
   --g1:#0B6E79; --g2:#2546E8; --g3:#B23AAE; --g4:#EE8A3C;
   --band:#2546E8; --hist:#101B26; --stage-dark:#0b0f14;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px;
-  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --display:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
   --body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0C131B; --surface:#121C27; --ink:#E4EAF1; --muted:#8D9BAB; --line:#233140; --accent:#7D93FF;
-  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#7D93FF; --hist:#E4EAF1; color-scheme:dark}}
+  --bg:#0B0D10; --surface:#12161B; --ink:#E9E6DF; --muted:#8C939D; --line:#242A32; --accent:#E5A33B;
+  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#E5A33B; --hist:#E9E6DF; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0C131B; --surface:#121C27; --ink:#E4EAF1; --muted:#8D9BAB; --line:#233140; --accent:#7D93FF;
-  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#7D93FF; --hist:#E4EAF1; color-scheme:dark}
+  --bg:#0B0D10; --surface:#12161B; --ink:#E9E6DF; --muted:#8C939D; --line:#242A32; --accent:#E5A33B;
+  --g1:#1FB5AA; --g2:#5F7BFF; --g3:#D25ACD; --g4:#FFB062; --band:#E5A33B; --hist:#E9E6DF; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -155,3 +155,26 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media (max-width:480px){nav.main a[href="#visualizations"]{display:none}}
+
+/* variation C: night instrument */
+h1,h2{font-weight:500;letter-spacing:-0.04em}
+h1{font-size:clamp(24px,2.6vw,32px);line-height:1.18}
+h2{font-size:clamp(26px,3vw,40px);line-height:1.12}
+h3{font-weight:500;letter-spacing:-0.01em}
+.brand{font-weight:600;letter-spacing:-0.03em}
+.wordmark{font-weight:600;letter-spacing:-0.07em;line-height:.92;font-size:clamp(48px,7.4vw,100px)}
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.hero .wrap{position:relative;z-index:1}
+.paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 85%);mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 85%)}
+.paths path{fill:none;stroke:var(--ink);stroke-width:1;opacity:var(--o);stroke-dasharray:.62 .38;animation:drift var(--t) linear var(--dl) infinite}
+.paths path.hot{stroke:var(--accent);opacity:.55;stroke-width:1.4}
+@keyframes drift{to{stroke-dashoffset:-1}}
+.card,.stage,.grid,.band{border-radius:4px}
+.skip,nav.main a.go,.cta,.btn,.seg,.seg button,.chips li{border-radius:3px}
+.cta{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+nav.main a.go{background:var(--accent);color:var(--bg)}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--accent);box-shadow:inset 0 0 0 1px var(--line)}
+.sec + .sec{border-top:1px solid var(--line)}
+.tile .big{color:var(--accent);font-weight:400}
+.mark-curve{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.paths path{animation:none}}

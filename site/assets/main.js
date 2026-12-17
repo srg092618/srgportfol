@@ -157,35 +157,3 @@ const CONTACT = {
     { rootMargin: "-45% 0px -50% 0px" });
   ["forecasting", "visualizations", "lab", "about", "contact"].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 })();
-
-/* ---------- Hero: the blue field sweeps left over the name and the intro as the page scrolls ---------- */
-(function () {
-  const hero = document.querySelector(".hero"), field = hero && hero.querySelector(".field");
-  const name = hero && hero.querySelector(".wordmark .wm:not(.ghost):not(.over)");
-  if (!field || !name) return;
-  const wide = matchMedia("(min-width: 921px)"), still = matchMedia("(prefers-reduced-motion: reduce)");
-  const range = document.createRange();
-  let raf = 0;
-  const ease = t => t * t * (3 - 2 * t);
-  function draw() {
-    raf = 0;
-    if (!wide.matches) { ["--e1", "--e2", "--ys"].forEach(v => hero.style.removeProperty(v)); return; }
-    const f = field.getBoundingClientRect(), cs = getComputedStyle(hero);
-    const gap = parseFloat(cs.getPropertyValue("--gc")) || 24;
-    range.selectNodeContents(name);
-    const t = range.getBoundingClientRect(), wm = name.getBoundingClientRect();
-    const col = (f.width + gap) / 2;                       /* where the field starts below the name */
-    const rest1 = Math.max(col, t.right - f.left + gap);   /* beside the name: clear of its last letter */
-    const end = -f.left - 2;                                /* the left edge of the window */
-    const span = hero.offsetHeight * 0.55;
-    const p = still.matches ? 0 : ease(Math.min(1, Math.max(0, window.scrollY / span)));
-    hero.style.setProperty("--e1", (rest1 + (end - rest1) * p).toFixed(1) + "px");
-    hero.style.setProperty("--e2", (col + (end - col) * p).toFixed(1) + "px");
-    hero.style.setProperty("--ys", (wm.bottom - f.top + gap / 2).toFixed(1) + "px");
-  }
-  const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
-  addEventListener("scroll", ask, { passive: true });
-  addEventListener("resize", ask);
-  if (document.fonts) document.fonts.ready.then(ask);
-  draw();
-})();

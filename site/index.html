@@ -46,23 +46,24 @@
       </div>
     </div>
 
-    <figure class="card fan" style="margin:0">
-      <div class="fan-head">
-        <div><h3>New HIV infections, 2006 to 2029</h3><p>UNAIDS estimates, then my gradient-boosting forecast</p></div>
-      </div>
-      <div class="seg" id="fan-seg" role="group" aria-label="Country"></div>
-      <canvas id="fan" aria-label="Line chart of new HIV infections with a five-year forecast and its uncertainty bands"></canvas>
-      <div class="readout" aria-live="polite">
-        <div><div class="k" id="ro-k1">2024 estimate</div><div class="n" id="ro-v1">&nbsp;</div></div>
-        <div><div class="k" id="ro-k2">2029 median</div><div class="n" id="ro-v2">&nbsp;</div></div>
-        <div><div class="k" id="ro-k3">95% interval</div><div class="n" id="ro-v3">&nbsp;</div></div>
-      </div>
-      <figcaption class="fan-foot">Bands show the 50%, 80% and 95% forecast intervals. Hover or tap the chart to read any year. From the epicast run of 17 November 2026.</figcaption>
+    <figure class="studies" id="studies">
+      <canvas aria-hidden="true"></canvas>
+      <figcaption>
+        <p>Generative study <span data-num></span>: <b data-name></b>. Drawn in your browser, with a new study and seed on each visit.</p>
+        <button class="btn" type="button" data-next>Next study</button>
+      </figcaption>
     </figure>
   </div>
 </section>
 
 <div class="wrap">
+
+<nav class="onpage" aria-label="On this page">
+  <a href="#forecasting"><span class="no">01</span><b>Disease forecasting</b><span>An end-to-end forecasting pipeline for malaria, HIV and Ebola disease in Africa, with a live map and every model scored on data it had not seen.</span></a>
+  <a href="#visualizations"><span class="no">02</span><b>Visualizations</b><span>Interactive 3D views of a random forest, k-means clustering and the health systems of 192 countries.</span></a>
+  <a href="#lab"><span class="no">03</span><b>Model lab</b><span>Six live instruments that show the math behind the methods.</span></a>
+  <a href="#about"><span class="no">04</span><b>Background and contact</b><span>About ten years of data science, PRONOME and how to reach me.</span></a>
+</nav>
 
 <!-- ============ FEATURED PROJECT ============ -->
 <section class="sec lead" id="forecasting">
@@ -221,8 +222,8 @@
   </div>
 </footer>
 
-<script src="assets/hero-data.js"></script>
 <script src="assets/main.js"></script>
 <script src="assets/ticker.js"></script>
+<script src="assets/art.js"></script>
 </body>
 </html>

@@ -19,6 +19,7 @@ model against history it had not seen.
 | Forecast preview | New HIV infections with a gradient-boosting forecast and its 50%, 80% and 95% intervals, drawn live |
 | Disease forecasting | The full forecasting dashboard: malaria, HIV and Ebola disease, with a zoomable map of Africa |
 | From forest to clusters | A random forest and k-means on 64-dimensional handwritten digits, shown in 3D |
+| Health-system archetypes | k-means on 11 WHO and World Bank health indicators for 192 countries, shown in 3D, with each archetype's profile |
 | Model lab | Six interactive demos built for PRONOME, my data science practice; each shows a method on example data and writes out its equations |
 | About | Background, experience and tools |
 

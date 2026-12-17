@@ -207,7 +207,9 @@ nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
 /* hero: the overprint sheet */
 .hero{background:var(--bg);border:0}
 .hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gc);row-gap:var(--s10);align-items:start;padding-block:var(--hero-pad)}
-.field{grid-column:7 / -1;grid-row:1 / span 2;align-self:stretch;margin-block:calc(-1 * var(--hero-pad));background:var(--field);box-shadow:0 0 0 100vmax var(--field);clip-path:inset(0 -100vmax 0 0)}
+.field{--soft:clamp(40px,5vw,80px);position:relative;grid-column:7 / -1;grid-row:1 / span 2;align-self:stretch;margin-block:calc(-1 * var(--hero-pad))}
+/* the paper meets the blue over a short soft edge instead of a hard cut; the field bleeds right off the page */
+.field::before{content:"";position:absolute;inset:0 -100vmax 0 calc(-1 * var(--soft));background:linear-gradient(to right,transparent 0,color-mix(in oklab,var(--field) 55%,transparent) calc(var(--soft) * .55),var(--field) var(--soft))}
 .wordmark{grid-column:1 / -1;grid-row:1;position:relative;isolation:isolate;font-family:var(--display);font-weight:700;font-size:clamp(64px,11.5vw,160px);line-height:.9;letter-spacing:-0.045em;color:var(--ink);margin:0;max-width:none;overflow-wrap:normal}
 .wordmark .wm{display:block;position:relative}
 .wordmark .over,.wordmark .ghost{position:absolute;inset:0}
@@ -221,28 +223,27 @@ nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
 .hero h1{font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-0.025em}
 .hero .acts{gap:var(--s4);align-items:center}
 
-/* the forecast set on the field, in field ink */
-.hero .fan{grid-column:7 / -1;grid-row:2;padding-left:var(--s8);background:none;border:0;
-  --ink:var(--field-ink);--surface:var(--field);--hist:var(--field-ink);--band:var(--field-band);
-  --line:color-mix(in oklab,var(--field-ink) 24%,transparent);--muted:color-mix(in oklab,var(--field-ink) 74%,transparent);--focus:var(--field-ink);
-  color:var(--field-ink)}
-.hero .fan-head{padding:0 0 var(--s3)}
+/* the forecast as a paper window on the blue field */
+.hero .fan{grid-column:7 / -1;grid-row:2;margin-left:var(--s8);align-self:start}
+.hero .fan-head{padding:var(--s4) var(--s4) var(--s3)}
 .hero .fan-head h3{font-size:20px}
-.hero .fan .seg{margin:0 0 var(--s3);background:none;border:0;padding:0;gap:var(--s1) var(--s4);justify-content:flex-start}
+.hero .fan .seg{margin:0 var(--s4) var(--s3);background:none;border:0;padding:0;gap:var(--s1) var(--s4);justify-content:flex-start}
 .hero .seg button{flex:0 0 auto;padding:var(--s1) 0;color:var(--muted);font-size:14px;border-radius:0}
-.hero .seg button[aria-pressed="true"]{background:none;color:var(--field-ink);box-shadow:inset 0 -2px 0 var(--field-ink)}
-.hero .readout{border-top:1px solid var(--line)}
+.hero .seg button[aria-pressed="true"]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--field)}
+.hero .fan canvas{margin-inline:var(--s4);width:calc(100% - 2 * var(--s4))}
+.hero .readout{border-top:1px solid var(--line);margin-inline:var(--s4)}
 .hero .readout > div{padding:var(--s3) var(--s4) var(--s3) 0}
 .hero .readout > div + div{padding-left:var(--s4)}
 .hero .readout .n{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.1vw,30px);letter-spacing:-0.03em}
-.hero .fan-foot{padding:var(--s3) 0 0}
+.hero .fan-foot{padding:var(--s3) var(--s4) var(--s4)}
 @media (max-width:920px){
   .hero .wrap{grid-template-columns:minmax(0,1fr);row-gap:var(--s8)}
   .wordmark,.hero-copy,.hero .fan{grid-column:1}
   .wordmark .over{display:none}
   .hero-copy{padding-right:0}
-  .field{grid-column:1;grid-row:3;margin-block:0 calc(-1 * var(--hero-pad));clip-path:inset(0 -100vmax)}
-  .hero .fan{grid-row:3;padding:var(--s8) 0}
+  .field{grid-column:1;grid-row:3;margin-block:0 calc(-1 * var(--hero-pad))}
+  .field::before{inset:calc(-1 * var(--soft)) -100vmax 0;background:linear-gradient(to bottom,transparent 0,color-mix(in oklab,var(--field) 55%,transparent) calc(var(--soft) * .55),var(--field) var(--soft))}
+  .hero .fan{grid-row:3;margin:var(--s8) 0 0}
 }
 
 /* sections: Editorial heavy ink rule, head flush under it */
@@ -262,7 +263,15 @@ nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
 
 /* demos: a paper well, no box */
 .card,.stage{border:1px solid var(--line);border-radius:0}
-.stage .bar{background:var(--paper2);border-bottom:1px solid var(--line)}
+.stage .bar{background:var(--surface);border-bottom:1px solid var(--ink)}
+
+/* old-school windows: a 2px ink frame, a hard offset shadow, a striped title bar with a close box and the title on a plain chip */
+.win{background:var(--surface);border:2px solid var(--ink);border-radius:0;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.win .tb{position:relative;display:flex;justify-content:center;align-items:center;height:26px;border-bottom:2px solid var(--ink);
+  background:var(--surface) repeating-linear-gradient(to bottom,transparent 0 5px,var(--ink) 5px 6px) 6px 4px / calc(100% - 12px) 17px no-repeat}
+.win .tb::before{content:"";position:absolute;left:14px;top:50%;width:13px;height:13px;transform:translateY(-50%);background:var(--surface);border:1.5px solid var(--ink);box-shadow:0 0 0 3px var(--surface)}
+.win .tb span{background:var(--surface);padding:0 var(--s3);font:700 13px/1 var(--body);letter-spacing:.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 80px)}
+.sec .win{margin-right:4px}
 .note{border-left:2px solid var(--ink)}
 .rows{border-top:1px solid var(--rule2)}
 .rows h3{font-size:18px}

@@ -2,7 +2,7 @@
 
 [![Deploy site to GitHub Pages](https://github.com/srg092618/srgportfol/actions/workflows/pages.yml/badge.svg)](https://github.com/srg092618/srgportfol/actions/workflows/pages.yml)
 
-Source for the data science portfolio of Steven Goncalves: **[srgportfol.io](https://srgportfol.io)**.
+Source for the data science portfolio of Steven Gonçalves: **[srgportfol.io](https://srgportfol.io)**.
 
 The site presents live, interactive versions of my projects rather than screenshots: a
 disease forecasting dashboard with calibrated uncertainty, a 3D walk from a random forest to
@@ -47,4 +47,4 @@ tests/       tests for the data scripts
 
 ## Author
 
-Steven Goncalves, data scientist. Portfolio: [srgportfol.io](https://srgportfol.io).
+Steven Gonçalves, data scientist. Portfolio: [srgportfol.io](https://srgportfol.io).

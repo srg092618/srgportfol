@@ -1,6 +1,6 @@
 /* Hallmark v2.0.0 · variation D3, Grid with Editorial and Riso details: warm paper stock, blue-black ink, one deep royal blue field the name overprints, one blue-violet mark, heavy ink rules over hairlines, a serif standfirst, the name printed a hair off register · genre editorial · stamped 2026-12-17 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, this keeps the page's existing layout on purpose; the landing page is rebuilt in the next phase */
-/* waive 24b: the forecast card, readout and model-lab tabs keep their tuned paddings until the landing page is rebuilt */
+/* waive 24b: the model-lab tabs keep their tuned paddings until the landing page is rebuilt */
 /* waive 67: PRONOME is the practice's registered wordmark, set in capitals by its owner */
 /* srgportfol.io: shared with the PRONOME visual system (cool paper, ink, one blue accent,
    a teal-to-orange loss ramp, Bricolage Grotesque / IBM Plex Sans / JetBrains Mono).
@@ -73,25 +73,10 @@ nav.main a.go{background:var(--ink);color:var(--surface);margin-left:var(--s2);b
 .mark-curve{display:block;width:min(100%,520px);height:auto;color:var(--ink);margin-top:calc(-1 * var(--s1))}
 .wordmark span{display:block}
 
-/* the hero instrument: a real forecast fan */
-.card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:0}
-.fan{display:flex;flex-direction:column}
-.fan-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;padding:16px 18px 10px}
-.fan-head h3{font-size:17px}
-.fan-head p{font-size:13px;color:var(--muted)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
 .seg button{flex:1 1 auto;font:500 13px var(--body);color:var(--muted);background:transparent;border:0;border-radius:6px;padding:var(--s2) var(--s3);cursor:pointer;white-space:nowrap;transition:color .15s ease}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 12%,transparent)}
-.fan .seg{margin:0 18px}
-#fan{display:block;width:100%;aspect-ratio:16/10;cursor:crosshair;touch-action:pan-y}
-.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.readout > div{padding:12px 16px;border-right:1px solid var(--line);min-width:0}
-.readout > div:last-child{border-right:0}
-.readout .k{font-size:13px;color:var(--muted)}
-.readout .n{font-family:var(--mono);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:480px){.readout .n{font-size:14px}.readout > div{padding:10px 12px}}
-.fan-foot{font-size:12px;color:var(--muted);padding:10px 18px 14px;border-top:1px solid var(--line)}
 
 /* sections */
 .sec{padding-block:clamp(56px,7vw,88px);display:flex;flex-direction:column;gap:var(--s6)}
@@ -212,7 +197,7 @@ nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
 .wordmark .wm{display:block;position:relative}
 .wordmark .over,.wordmark .ghost{position:absolute;inset:0}
 .wordmark .ghost{bottom:auto}
-.hero-copy,.hero .fan{position:relative;z-index:1}
+.hero-copy,.studies{position:relative;z-index:1}
 .wordmark .over{z-index:1;color:var(--field-ink);clip-path:inset(0 0 0 calc((100% + var(--gc)) / 2))}
 /* Riso: the name printed a hair off register in the purple drum, on the paper only */
 .wordmark .ghost{z-index:-1;color:var(--mark);transform:translate(2px,3px);animation:settle .9s cubic-bezier(.2,.7,.2,1) .2s both}
@@ -221,32 +206,28 @@ nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
 .hero h1{font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-0.025em}
 .hero .acts{gap:var(--s4);align-items:center}
 
-/* the forecast set on the field, in field ink */
-.hero .fan{grid-column:7 / -1;grid-row:2;padding-left:var(--s8);background:none;border:0;
-  --ink:var(--field-ink);--surface:var(--field);--hist:var(--field-ink);--band:var(--field-band);
-  --line:color-mix(in oklab,var(--field-ink) 24%,transparent);--muted:color-mix(in oklab,var(--field-ink) 74%,transparent);--focus:var(--field-ink);
-  color:var(--field-ink)}
-.hero .fan-head{padding:0 0 var(--s3)}
-.hero .fan-head h3{font-size:20px}
-.hero .fan .seg{margin:0 0 var(--s3);background:none;border:0;padding:0;gap:var(--s1) var(--s4);justify-content:flex-start}
-.hero .seg button{flex:0 0 auto;padding:var(--s1) 0;color:var(--muted);font-size:14px;border-radius:0}
-.hero .seg button[aria-pressed="true"]{background:none;color:var(--field-ink);box-shadow:inset 0 -2px 0 var(--field-ink)}
-.hero .readout{border-top:1px solid var(--line)}
-.hero .readout > div{padding:var(--s3) var(--s4) var(--s3) 0}
-.hero .readout > div + div{padding-left:var(--s4)}
-.hero .readout .n{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.1vw,30px);letter-spacing:-0.03em}
-.hero .fan-foot{padding:var(--s3) 0 0}
+/* generative studies set on the field, in field ink */
+.studies{grid-column:7 / -1;grid-row:2;margin:0;padding-left:var(--s8);display:flex;flex-direction:column;gap:var(--s4);color:var(--field-ink);
+  --ink:var(--field-ink);--line:color-mix(in oklab,var(--field-ink) 24%,transparent);--muted:color-mix(in oklab,var(--field-ink) 74%,transparent);--focus:var(--field-ink)}
+.studies canvas{display:block;width:100%;height:clamp(300px,30vw,400px);transition:opacity .9s ease}
+.studies figcaption{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:var(--s3);font-size:14px;color:var(--muted)}
+.studies figcaption p{margin:0;max-width:44ch}
+.studies figcaption b{font-weight:500;color:var(--field-ink)}
+.studies .btn{border-color:var(--field-ink);color:var(--field-ink)}
+.studies .btn:hover{background:var(--field-ink);color:var(--field)}
 @media (max-width:920px){
   .hero .wrap{grid-template-columns:minmax(0,1fr);row-gap:var(--s8)}
-  .wordmark,.hero-copy,.hero .fan{grid-column:1}
+  .wordmark,.hero-copy,.studies{grid-column:1}
   .wordmark .over{display:none}
   .hero-copy{padding-right:0}
   .field{grid-column:1;grid-row:3;margin-block:0 calc(-1 * var(--hero-pad));clip-path:inset(0 -100vmax)}
-  .hero .fan{grid-row:3;padding:var(--s8) 0}
+  .studies{grid-row:3;padding:var(--s8) 0}
+  .studies canvas{height:320px}
 }
 
 /* sections: Editorial heavy ink rule, head flush under it */
-.sec{padding-block:0;margin-top:clamp(64px,8vw,112px);border-top:4px solid var(--ink);padding-top:var(--s5)}
+main{counter-reset:sec}
+.sec{counter-increment:sec;padding-block:0;margin-top:clamp(64px,8vw,112px);border-top:4px solid var(--ink);padding-top:var(--s5)}
 .sec + .sec,.sec.lead{border-top:4px solid var(--ink)}
 .sec-head{align-items:start}
 .sec-head:first-child h2::before{content:counter(sec,decimal-leading-zero);display:block;font-size:max(15px,.36em);font-weight:400;color:var(--muted);margin-bottom:var(--s3);letter-spacing:0}
@@ -275,3 +256,14 @@ nav.main a.go{background:var(--ink);color:var(--bg);padding-inline:var(--s4)}
 .band .cta.alt{background:none;color:var(--bg)}
 .band .cta.alt:hover{color:var(--bg);text-decoration-color:var(--mark)}
 footer{border-top:3px solid var(--ink)}
+
+/* on this page: the index between the hero and the work */
+.onpage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule2);margin-top:clamp(40px,5vw,72px)}
+.onpage a{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4) var(--s5) var(--s2) 0;color:var(--ink);text-decoration:none}
+.onpage a + a{border-left:1px solid var(--line);padding-left:var(--s5)}
+.onpage .no{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.onpage b{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-0.02em}
+.onpage a span:last-child{font-size:14px;color:var(--muted)}
+.onpage a:hover b{color:var(--mark)}
+@media (max-width:900px){.onpage{grid-template-columns:repeat(2,minmax(0,1fr))}.onpage a:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:440px){.onpage{grid-template-columns:minmax(0,1fr)}.onpage a + a{border-left:0;padding-left:0;border-top:1px solid var(--line)}}

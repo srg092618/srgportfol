@@ -272,7 +272,7 @@ footer{border-top:3px solid var(--ink)}
 .feature{display:flex;flex-direction:column;gap:var(--s2);text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-radius:0;padding:var(--s4) var(--s5) var(--s5);cursor:pointer;transition:background-color .2s ease,color .2s ease}
 .feature + .feature{border-left:1px solid var(--line)}
 .feature .fname{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-0.02em}
-.feature .big{font-family:var(--display);font-weight:700;font-size:clamp(32px,3.2vw,48px);letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums}
+.feature .big{font-family:var(--display);font-weight:700;font-size:clamp(32px,3.2vw,48px);letter-spacing:-0.04em;line-height:1}
 .feature .flabel{font-size:14px;color:var(--muted)}
 .feature:hover .fname{color:var(--mark)}
 .feature[aria-pressed="true"]{background:var(--field);color:var(--field-ink)}
@@ -285,6 +285,5 @@ footer{border-top:3px solid var(--ink)}
 /* a second block inside a section: a hairline, then its own head */
 .sub{display:flex;flex-direction:column;gap:var(--s6);border-top:1px solid var(--rule2);padding-top:var(--s5);margin-top:var(--s8)}
 .sub .sec-head h2{font-size:clamp(26px,2.6vw,36px)}
-.grid.sm .big{font-size:clamp(28px,2.6vw,40px)}
 .anchor{position:absolute}
 .tools-head{margin-top:var(--s3)}

@@ -14,7 +14,7 @@ const CONTACT = {
 /* ---------- Disease forecasting: one dashboard, each feature in its own view ---------- */
 (function () {
   const DESC = {
-    map: "<strong>Map and outlook.</strong> Malaria, HIV and Ebola-disease outbreaks on one map. Filter by country and years, and click an outbreak marker for its sources.",
+    map: "<strong>Map and outlook.</strong> A short report: where each disease stands on the map, the forecast for the place you choose, and what the evidence supports.",
     forecast: "<strong>Malaria and HIV.</strong> For HIV, one gradient-boosting model pooled across 147 countries cut forecast error by about 40% against \u201cnext year equals this year\u201d. For malaria, no model beat that baseline, because incidence has stalled since 2015.",
     ebola: "<strong>Outbreak forecasts.</strong> At one to four weeks ahead, beating persistence is hard. The renewal model edges ahead on Bundibugyo 2026, but 256 forecasts are too few to call it conclusive.",
     accuracy: "<strong>Accuracy.</strong> Every model is scored with the weighted interval score on years and weeks it had not seen, before and after recalibration."
@@ -43,7 +43,16 @@ const CONTACT = {
     frame.src = "demos/disease-forecasting/index.html#" + k;
   }
   box.addEventListener("click", e => { const b = e.target.closest(".feature"); if (b) show(b.dataset.tab, true); });
-  frame.addEventListener("load", () => { trim(); show(cur, true); });
+  /* size the frame to the dashboard so the report reads as part of the page */
+  let ro = null;
+  function fit() {
+    try {
+      const d = frame.contentDocument; if (!d || !d.body) return;
+      const f = () => { frame.style.height = Math.max(620, Math.ceil(d.body.scrollHeight) + 8) + "px"; };
+      if (ro) ro.disconnect(); ro = new ResizeObserver(f); ro.observe(d.body); f();
+    } catch (_) { /* different origin: keep the fixed height from the stylesheet */ }
+  }
+  frame.addEventListener("load", () => { trim(); show(cur, true); fit(); });
   show(cur, false);
 })();
 

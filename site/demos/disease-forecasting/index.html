@@ -240,6 +240,10 @@ details.more .filters, details.more .checks { margin-bottom: 8px; }
         <h2 id="r-outlook-h">What the forecasts say for this view</h2>
       </div>
       <div class="outlook" id="m-outlook"></div>
+      <details class="more" id="m-outlook-more-box">
+        <summary id="m-outlook-more-sum">More forecasts for this view</summary>
+        <div class="more-body"><div class="outlook" id="m-outlook-more"></div></div>
+      </details>
       <details class="more">
         <summary>How the outlook is decided</summary>
         <div class="more-body"><p class="note" id="m-outlook-note"></p></div>
@@ -252,8 +256,8 @@ details.more .filters, details.more .checks { margin-bottom: 8px; }
         <h2 id="r-conclusion-h">What the evidence supports</h2>
       </div>
       <ul class="r-findings">
-        <li><b>HIV can be forecast.</b> One gradient-boosting model pooled across 147 countries cut forecast error by about 40% against &ldquo;next year equals this year&rdquo;.</li>
-        <li><b>Malaria cannot yet.</b> No model beat that baseline, because incidence has stalled since 2015. The outlook reports this rather than hiding it.</li>
+        <li><b>HIV forecasts beat the baseline.</b> One gradient-boosting model pooled across 147 countries cut forecast error by about 40% against &ldquo;next year equals this year&rdquo;.</li>
+        <li><b>Malaria is flat.</b> No model beat that baseline, because incidence has stalled since 2015. The outlook reports this rather than hiding it.</li>
         <li><b>Outbreaks need care.</b> At one to four weeks ahead, beating persistence is hard, and the chance of a new outbreak is a historical base rate, not a prediction of where or when.</li>
       </ul>
       <p class="note">These are statistical extrapolations for a portfolio project. For public-health decisions, follow WHO, Africa CDC and national ministries of health.</p>
@@ -988,6 +992,16 @@ window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer
 if (DATA) { initMap(); initForecast(); initEbola(); initAccuracy(); initMethod(); const h = location.hash.slice(1); showTab(["map", "forecast", "ebola", "accuracy", "method"].includes(h) ? h : "map"); }
 </script>
 <script>
+/* the outlook leads with three forecasts; the rest wait under "More forecasts" */
+renderOutlook = (orig => function () {
+  orig();
+  const host = document.getElementById("m-outlook"), more = document.getElementById("m-outlook-more"), box = document.getElementById("m-outlook-more-box");
+  const rest = [...host.children].slice(3);
+  more.replaceChildren(...rest);
+  box.hidden = rest.length === 0;
+  document.getElementById("m-outlook-more-sum").textContent = `${rest.length} more forecast${rest.length === 1 ? "" : "s"} for this view`;
+})(renderOutlook);
+if (typeof DATA !== "undefined" && DATA) renderOutlook();
 /* report steps: scroll to the section without changing the dashboard's hash */
 document.querySelectorAll(".r-steps a").forEach(a => a.addEventListener("click", e => {
   const t = document.getElementById(a.getAttribute("href").slice(1));

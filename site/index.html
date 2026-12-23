@@ -23,8 +23,8 @@
       <span class="sq" aria-hidden="true"></span><span class="nm"><b>Steven</b> Gonçalves</span>
     </a>
     <nav class="main" aria-label="Main">
-      <a href="#forecasting">Forecasting</a>
       <a href="#models">Models</a>
+      <a href="#forecasting">Forecasting</a>
       <a href="#about">About</a>
       <a class="go" href="#contact">Contact</a>
     </nav>
@@ -58,13 +58,34 @@
 <div class="wrap">
 
 <nav class="onpage" aria-label="On this page">
-  <a href="#forecasting"><span class="no">01</span><b>Disease forecasting</b><span>Forecasts for malaria, HIV and Ebola disease in Africa with a live map, and the health systems of 192 countries grouped by k-means.</span></a>
-  <a href="#models"><span class="no">02</span><b>Models, running live</b><span>A random forest and k-means in 3D, and six instruments that show the math behind the methods.</span></a>
+  <a href="#models"><span class="no">01</span><b>Models, running live</b><span>A random forest and k-means in 3D, and six instruments that show the math behind the methods.</span></a>
+  <a href="#forecasting"><span class="no">02</span><b>Disease forecasting</b><span>Forecasts for malaria, HIV and Ebola disease in Africa with a live map, and the health systems of 192 countries grouped by k-means.</span></a>
   <a href="#about"><span class="no">03</span><b>Background and contact</b><span>About ten years of data science, PRONOME and how to reach me.</span></a>
 </nav>
 
-<!-- ============ 01 DISEASE FORECASTING ============ -->
-<section class="sec lead" id="forecasting">
+<!-- ============ 01 MODELS ============ -->
+<section class="sec lead" id="models">
+  <span class="anchor" id="visualizations"></span><span class="anchor" id="lab"></span>
+  <div class="sec-head">
+    <h2>Models, running live</h2>
+    <p class="lede">A random forest and k-means on 64-dimensional data in 3D, and six instruments I made for <a href="https://pronome.ai" target="_blank" rel="noopener">PRONOME</a>, my data science practice. Each one runs in your browser on example data and writes out its equations.</p>
+  </div>
+
+  <div class="lab-bar">
+    <div class="seg" id="lab-seg" role="group" aria-label="Choose a model"></div>
+    <p id="lab-desc" aria-live="polite"></p>
+  </div>
+  <div class="stage">
+    <div class="bar" id="lab-stagebar" hidden>
+      <p><strong>Interactive 3D.</strong> Drag to rotate, hover a point for details and use the stage bar along the bottom to move through the pipeline.</p>
+      <div class="acts"><a class="btn" href="demos/forest-to-clusters/index.html" target="_blank" rel="noopener">Open full screen</a></div>
+    </div>
+    <iframe id="if-lab" title="Models, running live" loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- ============ 02 DISEASE FORECASTING ============ -->
+<section class="sec" id="forecasting">
   <div class="sec-head">
     <h2>Disease forecasting for malaria, HIV and Ebola disease in Africa</h2>
     <p class="lede"><strong>epicast</strong> is my end-to-end forecasting pipeline. It turns public WHO, UNAIDS and outbreak data into forecasts, scores every model on years and weeks it had not seen, and publishes the results in the dashboard below.</p>
@@ -115,27 +136,6 @@
   </div>
 </section>
 
-<!-- ============ 02 MODELS ============ -->
-<section class="sec" id="models">
-  <span class="anchor" id="visualizations"></span><span class="anchor" id="lab"></span>
-  <div class="sec-head">
-    <h2>Models, running live</h2>
-    <p class="lede">A random forest and k-means on 64-dimensional data in 3D, and six instruments I made for <a href="https://pronome.ai" target="_blank" rel="noopener">PRONOME</a>, my data science practice. Each one runs in your browser on example data and writes out its equations.</p>
-  </div>
-
-  <div class="lab-bar">
-    <div class="seg" id="lab-seg" role="group" aria-label="Choose a model"></div>
-    <p id="lab-desc" aria-live="polite"></p>
-  </div>
-  <div class="stage">
-    <div class="bar" id="lab-stagebar" hidden>
-      <p><strong>Interactive 3D.</strong> Drag to rotate, hover a point for details and use the stage bar along the bottom to move through the pipeline.</p>
-      <div class="acts"><a class="btn" href="demos/forest-to-clusters/index.html" target="_blank" rel="noopener">Open full screen</a></div>
-    </div>
-    <iframe id="if-lab" title="Models, running live" loading="lazy"></iframe>
-  </div>
-</section>
-
 <!-- ============ 03 BACKGROUND AND CONTACT ============ -->
 <section class="sec" id="about">
   <div class="sec-head">
@@ -151,7 +151,7 @@
     <div>
       <ul class="rows">
         <li><div><h3>PRONOME LLC</h3><div class="where">Founder · New Jersey</div></div><p>Data science and software development for small businesses: forecasting, segmentation, scoring models and dashboards built from the data they already keep.</p></li>
-        <li><div><h3>Medical image triage</h3><div class="where">Work-study project, team</div></div><p>Tuned a convolutional neural network in Python with TensorFlow and Keras that detects abnormalities in X-rays, so radiologists in Malaysia could prioritize patients waiting for results.</p></li>
+        <li><div><h3>Medical image triage</h3><div class="where">Work-study project, team</div></div><p>With a team at an international health initiative based in Malaysia, tuned a convolutional neural network in Python with TensorFlow and Keras that detects abnormalities in X-rays, to help radiologists prioritize patients waiting for results.</p></li>
         <li><div><h3>Applied machine learning</h3><div class="where">Projects</div></div><p>Built a recommendation system, group segmentation and predictive analysis models.</p></li>
         <li><div><h3>MIT School of Engineering</h3><div class="where">Certificate</div></div><p>AI &amp; Data Science Program: Leveraging Responsible AI, Data and Statistics for Practical Impact.</p></li>
         <li><div><h3>Rutgers University</h3><div class="where">Coursework</div></div><p>Mathematics and computer science.</p></li>

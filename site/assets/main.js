@@ -103,5 +103,5 @@ const CONTACT = {
   const links = [...document.querySelectorAll("nav.main a")], map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
   const io = new IntersectionObserver(es => es.forEach(e => { const a = map.get(e.target.id); if (a && e.isIntersecting) { links.forEach(x => x.classList.remove("on")); a.classList.add("on"); } }),
     { rootMargin: "-45% 0px -50% 0px" });
-  ["forecasting", "models", "about", "contact"].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  ["models", "forecasting", "about", "contact"].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 })();
